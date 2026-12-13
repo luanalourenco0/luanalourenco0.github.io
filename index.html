@@ -1,209 +1,313 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Luan Lourenço: planta de agentes</title>
-  <meta name="description" content="Portfólio de Luan de Almeida Lourenço, estudante de Engenharia Química na UFSC que constrói sistemas com agentes de IA. Navegue pelo fluxograma de processo interativo.">
-  <meta property="og:title" content="Luan Lourenço: planta de agentes">
-  <meta property="og:description" content="Engenharia química que virou engenharia de agentes. Um fluxograma interativo dos meus projetos com IA.">
-  <meta property="og:type" content="website">
-  <meta name="theme-color" content="#E4EBE7">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css?v=b7">
-  <script>
-    try { var t = localStorage.getItem("planta-tema"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
-  </script>
-</head>
-<body>
-  <a class="skip" href="#texto">Pular para a versão em texto</a>
-
-  <div class="sheet">
-    <header class="head">
-      <div class="intro">
-        <div class="id-row">
-          <!-- Foto de perfil: salve como assets/foto.jpg. Sem o arquivo, o espaço some. -->
-          <img class="avatar" src="assets/foto.jpg?v=2" alt="Foto de Luan de Almeida Lourenço" width="64" height="64" hidden onload="this.hidden = false">
-          <h1>Luan de Almeida Lourenço</h1>
-        </div>
-        <p class="lede">Estudo Engenharia Química na UFSC e construo sistemas com agentes de IA. Cada equipamento deste fluxograma é um projeto real: clique para abrir a folha de dados.</p>
-        <nav class="links" aria-label="Contato">
-          <a href="https://github.com/luanalourenco0">GitHub</a>
-          <a href="https://www.linkedin.com/in/luan-de-almeida">LinkedIn</a>
-          <a href="mailto:luanalmeidasccp@gmail.com">Gmail</a>
-          <a href="#sobre">Sobre mim</a>
-          <button type="button" class="linklike" data-action="texto">Ler em texto</button>
-        </nav>
-      </div>
-
-      <div class="side">
-        <div class="controls">
-          <button type="button" id="run" class="btn btn--run" aria-pressed="false">Partir a planta</button>
-          <button type="button" id="tour" class="btn">Fazer o tour</button>
-          <button type="button" id="theme" class="btn btn--icon" aria-label="Alternar sala de controle noturna">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
-          </button>
-        </div>
-        <dl class="legend" aria-label="Legenda do desenho">
-          <div><dt><svg viewBox="0 0 40 8"><line x1="0" y1="4" x2="40" y2="4" class="lg lg--process"/></svg></dt><dd>Processo</dd></div>
-          <div><dt><svg viewBox="0 0 40 8"><line x1="0" y1="4" x2="40" y2="4" class="lg lg--utility"/></svg></dt><dd>Utilidade</dd></div>
-          <div><dt><svg viewBox="0 0 40 8"><line x1="0" y1="4" x2="40" y2="4" class="lg lg--signal"/></svg></dt><dd>Sinal de controle</dd></div>
-          <div><dt><svg viewBox="0 0 40 8"><line x1="0" y1="4" x2="40" y2="4" class="lg lg--recycle"/></svg></dt><dd>Reciclo</dd></div>
-        </dl>
-        <div class="filters" role="group" aria-label="Destacar projetos por status">
-          <button type="button" class="filter filter--diario" data-filter="diario" aria-pressed="false">● Uso diário</button>
-          <button type="button" class="filter filter--finalizado" data-filter="finalizado" aria-pressed="false">✓ Finalizado</button>
-          <button type="button" class="filter filter--desenvolvimento" data-filter="desenvolvimento" aria-pressed="false">◐ Em desenvolvimento</button>
-        </div>
-      </div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Luan Lourenço | Agentes de IA e automação</title>
+    <meta
+      name="description"
+      content="Portfólio de Luan de Almeida Lourenço, estudante de Engenharia Química na UFSC. Projetos de orquestração de agentes, busca em documentos e desenvolvimento de apps."
+    />
+    <meta name="author" content="Luan de Almeida Lourenço" />
+    <link rel="canonical" href="https://luanalourenco0.github.io/" />
+    <meta name="theme-color" content="#f4f1e9" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Luan Lourenço" />
+    <meta property="og:title" content="Luan Lourenço | Agentes de IA e automação" />
+    <meta
+      property="og:description"
+      content="Portfólio de Luan de Almeida Lourenço, estudante de Engenharia Química na UFSC. Projetos de orquestração de agentes, busca em documentos e desenvolvimento de apps."
+    />
+    <meta property="og:url" content="https://luanalourenco0.github.io/" />
+    <meta property="og:image" content="https://luanalourenco0.github.io/assets/portfolio-luan.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Luan Lourenço. Agentes de IA e automação. Croqui de um nó de controle industrial."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Luan Lourenço | Agentes de IA e automação" />
+    <meta
+      name="twitter:description"
+      content="Portfólio de Luan de Almeida Lourenço, estudante de Engenharia Química na UFSC. Projetos de orquestração de agentes, busca em documentos e desenvolvimento de apps."
+    />
+    <meta name="twitter:image" content="https://luanalourenco0.github.io/assets/portfolio-luan.png" />
+    <meta
+      name="twitter:image:alt"
+      content="Luan Lourenço. Agentes de IA e automação. Croqui de um nó de controle industrial."
+    />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/base.css?v=13f" />
+    <link rel="stylesheet" href="assets/styles.css?v=13f" />
+    <script defer src="assets/links.js?v=13f"></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#projetos">Pular para os projetos</a>
+    <header class="cover-nav">
+      <a href="#top" class="monogram" aria-label="Luan Lourenço, início">
+        LL
+        <span>.</span>
+      </a>
+      <nav aria-label="Portfólio">
+        <a href="#projetos">Projetos</a>
+        <a href="#contato-tecnico">Contato</a>
+        <a href="https://github.com/luanalourenco0">
+          GitHub
+          <span aria-hidden="true">↗</span>
+        </a>
+      </nav>
     </header>
-
-    <figure class="drawing">
-      <svg id="plant" class="plant" role="group" aria-label="Fluxograma interativo dos projetos de Luan"></svg>
-      <figcaption class="sr-only">Fluxograma de processo em que cada equipamento representa um projeto. A mesma informação está na versão em texto.</figcaption>
-    </figure>
-
-    <footer class="foot">
-      <section class="console" aria-label="Console da planta">
-        <ol id="log" class="log" aria-live="polite"></ol>
-        <form id="prompt" class="prompt" autocomplete="off">
-          <label for="cmd" class="ps1">luan@planta:~$</label>
-          <input id="cmd" name="cmd" type="text" spellcheck="false" placeholder="digite ajuda" aria-label="Comando">
-        </form>
+    <main>
+      <section class="cover-hero" aria-labelledby="t-portfolio">
+        <div>
+          <p class="cover-kicker">
+            PORTFÓLIO PESSOAL
+            <span>/</span>
+            FLORIANÓPOLIS, BR
+          </p>
+          <h1 id="t-portfolio">
+            Luan
+            <br />
+            Lourenço<span aria-hidden="true">.</span>
+          </h1>
+          <p class="cover-lede">
+            Estudo Engenharia Química na UFSC. Desenvolvo aplicações e coordeno agentes de IA, da execução à revisão.
+          </p>
+          <a class="cover-cta" href="#projetos">
+            Ver projetos
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+        <div class="cover-graphic" aria-hidden="true">
+          <svg viewBox="0 0 320 300">
+            <path d="M24 197h86V96h66v102h119" stroke="currentColor" stroke-width="5" fill="none" />
+            <path
+              d="M84 240V57h135v185M48 147h246M141 55v199"
+              stroke="currentColor"
+              opacity=".22"
+              stroke-dasharray="3 7"
+              fill="none"
+            />
+            <circle cx="24" cy="197" r="6" fill="currentColor" />
+            <circle cx="110" cy="96" r="8" fill="#c52c20" />
+            <circle cx="176" cy="198" r="8" fill="#c52c20" />
+            <circle cx="295" cy="198" r="14" fill="none" stroke="currentColor" stroke-width="2" />
+            <circle cx="295" cy="198" r="6" fill="#c52c20" />
+          </svg>
+          <span>FIG. 01 / FLUXO DE CONTROLE</span>
+        </div>
       </section>
 
-      <ul class="gauges" id="gauges" aria-label="Indicadores"></ul>
-
-      <table class="titleblock">
-        <caption class="sr-only">Carimbo do desenho</caption>
-        <tr><th scope="row">Projeto</th><td colspan="3">Portfólio de Luan de Almeida Lourenço</td></tr>
-        <tr><th scope="row">Desenho nº</th><td>LAL-PFD-001</td><th scope="row">Rev.</th><td>B, nov/2026</td></tr>
-        <tr><th scope="row">Desenhado</th><td>Claude Code</td><th scope="row">Aprovado</th><td>Luan</td></tr>
-        <tr><th scope="row">Escala</th><td>Sem escala</td><th scope="row">Folha</th><td>1 de 1</td></tr>
-      </table>
+      <section class="cover-projects" id="projetos" aria-labelledby="cover-proj-title" tabindex="-1">
+        <div class="cover-sec">
+          <p class="cover-kicker">01 / TRABALHOS</p>
+          <h2 id="cover-proj-title">Projetos selecionados</h2>
+          <p class="cases-intro">Minha contribuição, as decisões técnicas e o que verifiquei em cada projeto.</p>
+        </div>
+        <div class="cover-cards">
+          <article id="openbot" aria-labelledby="openbot-title">
+            <div class="card-meta">
+              <small>01 / OPERAÇÃO MULTIAGENTE</small>
+              <span>Em uso</span>
+            </div>
+            <h3 id="openbot-title">OpenBot e orquestração</h3>
+            <p>
+              Defino quem coordena, executa e revisa cada pedido. Se um agente confirma o recebimento, a tarefa ainda
+              não está concluída.
+            </p>
+            <details class="case-details">
+              <summary>
+                Detalhes técnicos
+                <span class="sr-only">: OpenBot e orquestração</span>
+              </summary>
+              <dl>
+                <dt>Minha contribuição</dt>
+                <dd>Organizei os papéis dos agentes no OpenBot e defini quais ações dependem de aprovação humana.</dd>
+                <dt>Decisão</dt>
+                <dd>Separar três estados: pedido recebido, tarefa executada e resultado verificado.</dd>
+                <dt>Verificação e limite</dt>
+                <dd>
+                  Conferi os repasses pelas respostas registradas. O fluxo em uso não inclui comunicação direta entre
+                  instâncias.
+                </dd>
+              </dl>
+            </details>
+          </article>
+          <article id="t3" aria-labelledby="t3-title">
+            <div class="card-meta">
+              <small>02 / DESENVOLVIMENTO</small>
+              <span>Em uso</span>
+            </div>
+            <h3 id="t3-title">T3 Code</h3>
+            <p>
+              Uso o T3 Code para separar implementação de revisão. Cada mudança tem um critério de aceite e um
+              registro dos testes.
+            </p>
+            <details class="case-details">
+              <summary>
+                Detalhes técnicos
+                <span class="sr-only">: T3 Code</span>
+              </summary>
+              <dl>
+                <dt>Minha contribuição</dt>
+                <dd>Organizei o fluxo de desenvolvimento com agentes no T3 Code.</dd>
+                <dt>Decisão</dt>
+                <dd>
+                  Pedir a outro agente que confira a mudança pelo critério de aceite, sem tomar o relato de quem
+                  implementou como prova.
+                </dd>
+                <dt>Verificação e limite</dt>
+                <dd>
+                  Distingo os testes que passaram localmente do que ainda precisa ser verificado no ambiente real.
+                </dd>
+              </dl>
+            </details>
+          </article>
+          <article id="shape" aria-labelledby="shape-title">
+            <div class="card-meta">
+              <small>03 / MVP DE APLICATIVO</small>
+              <span>Em evolução</span>
+            </div>
+            <h3 id="shape-title">Shape</h3>
+            <p>Desenvolvo o Shape, um app para registrar treinos e refeições e acompanhar a evolução.</p>
+            <a href="https://github.com/brenobmoreira/academy-monitoring-bot">
+              Repositório do Shape
+              <span aria-hidden="true">↗</span>
+            </a>
+            <details class="case-details shape-demo">
+              <summary>
+                Detalhes técnicos
+                <span class="sr-only">: Shape</span>
+              </summary>
+              <dl>
+                <dt>Minha contribuição</dt>
+                <dd>Desenvolvo a interface e o fluxo de registro do MVP em um projeto colaborativo.</dd>
+                <dt>Decisão</dt>
+                <dd>
+                  Aplicativo web instalável (PWA) com SQLite para consultar o histórico sem depender de uma planilha.
+                </dd>
+                <dt>Fluxo do aplicativo</dt>
+                <dd>Registro → validação → histórico.</dd>
+              </dl>
+              <div class="shape-demo-board">
+                <small>EXEMPLO ILUSTRATIVO</small>
+                <div class="shape-demo-example">
+                  <b>Supino reto</b>
+                  <span>3 séries · 10 repetições · 30 kg</span>
+                </div>
+              </div>
+            </details>
+          </article>
+          <article id="rag" aria-labelledby="rag-title">
+            <div class="card-meta">
+              <small>04 / BUSCA E CONTEXTO</small>
+              <span>Piloto em uso</span>
+            </div>
+            <h3 id="rag-title">Arquitetura RAG</h3>
+            <p>
+              Quando um agente precisa entender uma decisão do Shape, a busca recupera o trecho da documentação e a
+              fonte, sem enviar o histórico inteiro.
+            </p>
+            <details class="case-details">
+              <summary>
+                Detalhes técnicos
+                <span class="sr-only">: Arquitetura RAG</span>
+              </summary>
+              <dl>
+                <dt>Minha contribuição</dt>
+                <dd>
+                  Conduzi o piloto e a revisão da busca lexical das decisões técnicas do Shape, integrada ao T3 por
+                  MCP.
+                </dd>
+                <dt>Decisão</dt>
+                <dd>
+                  Usar busca por palavras com SQLite FTS5. O agente recebe apenas trechos de documentos autorizados e
+                  suas fontes.
+                </dd>
+                <dt>Verificação e limite</dt>
+                <dd>
+                  Depois do ajuste, as 20 consultas do teste local passaram. Esse resultado vale para o conjunto do
+                  piloto, não para qualquer pergunta.
+                </dd>
+              </dl>
+            </details>
+          </article>
+          <article id="mascot" aria-labelledby="mascot-title">
+            <div class="card-meta">
+              <small>05 / VÍDEO PROGRAMÁTICO</small>
+              <span>Código público</span>
+            </div>
+            <h3 id="mascot-title">Mascot Launch Film</h3>
+            <p>
+              Uma skill para criar vídeos de lançamento de dez segundos a partir de um mascote, com HyperFrames e
+              GSAP.
+            </p>
+            <a href="https://github.com/luanalourenco0/mascot-launch-film">
+              Mascot no GitHub
+              <span aria-hidden="true">↗</span>
+            </a>
+            <details class="case-details">
+              <summary>
+                Detalhes técnicos
+                <span class="sr-only">: Mascot Launch Film</span>
+              </summary>
+              <dl>
+                <dt>Minha contribuição</dt>
+                <dd>Publiquei uma skill reutilizável para produzir vídeos curtos de lançamento com mascotes.</dd>
+                <dt>Decisão</dt>
+                <dd>Escrever as cenas em código para reutilizar a estrutura de animação em cada vídeo.</dd>
+                <dt>Verificação e limite</dt>
+                <dd>O código está aberto para inspeção no GitHub. Não avaliei alcance ou conversão.</dd>
+              </dl>
+            </details>
+          </article>
+          <nav class="diagram-link" aria-label="Outra forma de explorar">
+            <svg width="152" height="70" viewBox="0 0 152 70" fill="none" aria-hidden="true">
+              <path d="M2 40h31V19h40v21h76M109 40V8H58v11" stroke="currentColor" stroke-width="1.5"></path>
+              <path
+                d="M21 9v49h118M51 6v59M96 6v59"
+                opacity=".32"
+                stroke="currentColor"
+                stroke-dasharray="2 4"
+              ></path>
+              <g fill="var(--accent)">
+                <circle cx="33" cy="19" r="4"></circle>
+                <circle cx="73" cy="40" r="4"></circle>
+                <circle cx="109" cy="8" r="4"></circle>
+              </g>
+              <circle cx="142" cy="40" r="6" fill="var(--paper)" stroke="currentColor"></circle>
+            </svg>
+            <p>Prefere ver como os projetos se conectam?</p>
+            <a href="planta.html">
+              Explorar o fluxograma
+              <span aria-hidden="true">→</span>
+            </a>
+          </nav>
+        </div>
+      </section>
+    </main>
+    <footer class="tech-contact" id="contato-tecnico">
+      <div>
+        <p class="cover-kicker">02 / CONTATO</p>
+        <h2>Vamos conversar.</h2>
+        <p>Busco estágio em IA aplicada e automação de processos.</p>
+        <nav aria-label="Contato profissional">
+          <a href="mailto:luanalmeidasccp@gmail.com">luanalmeidasccp@gmail.com</a>
+          <a href="https://github.com/luanalourenco0">
+            GitHub
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a href="https://www.linkedin.com/in/luan-de-almeida">
+            LinkedIn
+            <span aria-hidden="true">↗</span>
+          </a>
+        </nav>
+      </div>
+      <figure aria-hidden="true"><img src="assets/croqui-controle.svg" width="400" height="250" alt="" /></figure>
     </footer>
-  </div>
-
-  <section class="about" id="sobre" aria-label="Sobre mim">
-    <div class="tabs" role="tablist" aria-label="Sobre mim">
-      <button type="button" role="tab" class="tab" id="tab-trabalho" aria-controls="como-trabalho" aria-selected="true">Como eu trabalho</button>
-      <button type="button" role="tab" class="tab" id="tab-ia" aria-controls="stack-ia" aria-selected="false" tabindex="-1">Stack</button>
-      <button type="button" role="tab" class="tab" id="tab-idiomas" aria-controls="idiomas" aria-selected="false" tabindex="-1">Idiomas</button>
-      <button type="button" role="tab" class="tab" id="tab-aprofundar" aria-controls="aprofundar" aria-selected="false" tabindex="-1">O que quero aprofundar</button>
-      <button type="button" role="tab" class="tab" id="tab-contato" aria-controls="contato" aria-selected="false" tabindex="-1">Contato</button>
-    </div>
-
-    <div class="panel" role="tabpanel" id="como-trabalho" aria-labelledby="tab-trabalho" tabindex="0">
-      <h2>Notas gerais</h2>
-      <p class="notes-sub">Não é uma lista de soft skills. É como eu trabalho, escrito como as notas de um desenho de processo.</p>
-      <ol class="general-notes">
-        <li><b>Perfil analítico, sempre.</b> Antes de resolver, eu entendo: o que entra, o que sai, onde está o gargalo e como vou saber que deu certo. A engenharia química me ensinou a enxergar tudo como processo, e processo se resolve medindo, não chutando.</li>
-        <li><b>Se dá para automatizar, eu automatizo.</b> Hoje meu esforço está em passar para a IA tudo o que é repetitivo: o resumo do meu dia, a triagem de vagas, os posts da loja da minha mãe. O tempo que sobra vai para o que realmente precisa de mim.</li>
-        <li><b>Inovar é testar rápido.</b> Prefiro um protótipo em uso em poucos dias a um plano perfeito no papel. O LUAN OS saiu em três sprints, em dez dias, e melhora a cada semana de uso.</li>
-        <li><b>Erro vira regra.</b> Quando algo dá errado, não basta corrigir: eu escrevo a regra que impede o erro de voltar. Várias instruções que meus agentes seguem hoje nasceram assim.</li>
-        <li><b>Organização é o que deixa crescer.</b> Uma fonte única de verdade, cada tarefa com dono e um status claro: planejado, preparado, executado ou verificado. Foi assim que o caixa da ATEQA foi de R$ 4 mil para R$ 12,5 mil, e é assim que coordeno dezessete agentes ao mesmo tempo.</li>
-        <li><b>A palavra final é humana.</b> Um modelo constrói, outro revisa, e eu decido. Enviar, publicar, gastar ou apagar passa por mim: caso a caso ou por regras escritas que eu aprovei antes. O que foge da regra volta para mim.</li>
-      </ol>
-    </div>
-
-    <div class="panel" role="tabpanel" id="stack-ia" aria-labelledby="tab-ia" tabindex="0" hidden>
-      <h2>Stack</h2>
-      <p class="notes-sub">Ferramentas com que eu já trabalhei nos projetos deste fluxograma.</p>
-      <dl class="stack">
-        <div><dt>IA e agentes</dt><dd><span>LLMs: Claude, GPT e Gemini</span><span>MCP</span><span>Claude Code</span><span>Codex</span><span>OpenBot</span><span>Google ADK e LiteLLM</span><span>Engenharia de prompt e de contexto</span></dd></div>
-        <div><dt>Linguagens</dt><dd><span>TypeScript</span><span>Python</span><span>SQL</span><span>Google Apps Script</span><span>C++</span></dd></div>
-        <div><dt>Backend e dados</dt><dd><span>Cloudflare Workers</span><span>Cloudflare D1 (SQLite)</span><span>Drizzle ORM</span><span>esbuild</span><span>Google Sheets como banco via Apps Script</span><span>Astro</span></dd></div>
-        <div><dt>Testes e qualidade</dt><dd><span>node:test</span><span>pytest</span><span>Vitest</span><span>TypeScript (tsc)</span><span>Revisão cruzada entre modelos</span></dd></div>
-        <div><dt>Ferramentas</dt><dd><span>Git e GitHub</span><span>Excel avançado</span><span>Power BI</span><span>Google Workspace</span><span>Canva</span></dd></div>
-      </dl>
-    </div>
-
-    <div class="panel" role="tabpanel" id="idiomas" aria-labelledby="tab-idiomas" tabindex="0" hidden>
-      <h2>Idiomas</h2>
-      <p class="notes-sub">Nível pelo Quadro Europeu Comum de Referência (A1 a C2).</p>
-      <ul class="langs">
-        <li>
-          <div class="lang-head"><b>Português</b><span>Nativo</span></div>
-          <div class="scale scale--native" aria-hidden="true"><i>A1</i><i>A2</i><i>B1</i><i>B2</i><i>C1</i><i>C2</i></div>
-          <p>Língua materna. Escrevo propostas, documentação e todas as instruções dos meus agentes em português.</p>
-        </li>
-        <li>
-          <div class="lang-head"><b>Inglês</b><span>B2, intermediário avançado</span></div>
-          <div class="scale" style="--lvl: 4" aria-hidden="true"><i>A1</i><i>A2</i><i>B1</i><i>B2</i><i>C1</i><i>C2</i></div>
-          <p>Leio documentação técnica e uso no dia a dia ferramentas de IA cuja documentação só existe em inglês.</p>
-        </li>
-      </ul>
-    </div>
-
-    <div class="panel" role="tabpanel" id="aprofundar" aria-labelledby="tab-aprofundar" tabindex="0" hidden>
-      <h2>Próximas revisões</h2>
-      <p class="notes-sub">O que eu quero aprofundar daqui para a frente.</p>
-      <table class="revisions">
-        <thead><tr><th scope="col">Rev.</th><th scope="col">Descrição</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">B</th><td><b>Orquestração de agentes.</b> Memória, delegação e avaliação de agentes trabalhando em equipe, sem perder o controle de quem faz o quê.</td></tr>
-          <tr><th scope="row">C</th><td><b>Automação de processos de negócio.</b> Ligar agentes às ferramentas que os times já usam, com n8n e Make, e medir as horas que isso devolve.</td></tr>
-          <tr><th scope="row">D</th><td><b>Análise de dados com IA.</b> Sair da planilha e do Power BI para perguntas em linguagem natural sobre dados reais, com a fonte sempre à vista.</td></tr>
-          <tr><th scope="row">E</th><td><b>Produto.</b> Transformar uma ferramenta que eu uso numa que outra pessoa usa sem eu precisar explicar.</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="panel" role="tabpanel" id="contato" aria-labelledby="tab-contato" tabindex="0" hidden>
-      <h2>Fale comigo</h2>
-      <p class="notes-sub">Estou buscando estágio a partir de 2027 em times que constroem com IA. Respondo rápido por qualquer um destes canais.</p>
-      <ul class="contacts">
-        <li>
-          <span class="c-label">LinkedIn</span>
-          <a class="c-value" href="https://www.linkedin.com/in/luan-de-almeida">linkedin.com/in/luan-de-almeida</a>
-        </li>
-        <li>
-          <span class="c-label">GitHub</span>
-          <a class="c-value" href="https://github.com/luanalourenco0">github.com/luanalourenco0</a>
-        </li>
-        <li>
-          <span class="c-label">Gmail</span>
-          <a class="c-value" href="mailto:luanalmeidasccp@gmail.com">luanalmeidasccp@gmail.com</a>
-          <button type="button" class="btn c-copy" data-copy="luanalmeidasccp@gmail.com">Copiar e-mail</button>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <aside id="datasheet" class="datasheet" aria-labelledby="ds-title" aria-hidden="true" inert>
-    <div class="ds-head">
-      <p class="ds-kicker">Folha de dados</p>
-      <h2 id="ds-title" tabindex="-1"><span class="ds-tag"></span><span class="ds-name"></span></h2>
-      <button type="button" class="btn btn--icon ds-close" aria-label="Fechar folha de dados">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
-    </div>
-    <table class="ds-table"><tbody></tbody></table>
-    <div class="ds-foot">
-      <button type="button" class="btn ds-prev">Anterior</button>
-      <span class="ds-count"></span>
-      <button type="button" class="btn ds-next">Próximo</button>
-    </div>
-  </aside>
-
-  <section id="texto" class="texto" hidden aria-labelledby="texto-title">
-    <h2 id="texto-title">Versão em texto</h2>
-    <p>O mesmo conteúdo do fluxograma, em ordem de leitura.</p>
-    <div id="texto-list"></div>
-  </section>
-
-  <noscript>
-    <section class="texto">
-      <h2>Luan de Almeida Lourenço</h2>
-      <p>Estudante de Engenharia Química na UFSC (conclusão prevista em 2028.1). Construo sistemas com agentes de IA: LUAN OS (painel diário com servidor MCP), Cérebro-Luan (fonte única de contexto para vários agentes), um app fitness que registra treino e dieta numa planilha, uma equipe de 17 agentes Claude, GPT, Gemini e Grok com papéis definidos e revisão cruzada entre Claude Code e Codex, e toda ação externa aprovada por mim, caso a caso ou por regras escritas aprovadas antes.</p>
-      <p>Contato: <a href="mailto:luanalmeidasccp@gmail.com">luanalmeidasccp@gmail.com</a> ou <a href="https://www.linkedin.com/in/luan-de-almeida">LinkedIn</a>.</p>
-    </section>
-  </noscript>
-
-  <script src="assets/data.js?v=b7"></script>
-  <script src="assets/app.js?v=b7"></script>
-</body>
+  </body>
 </html>

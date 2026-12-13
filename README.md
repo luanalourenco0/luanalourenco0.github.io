@@ -1,24 +1,27 @@
-# luanalourenco0.github.io
+# Luan Lourenço · agentes de IA e automação
 
-Portfólio de Luan de Almeida Lourenço, desenhado como um fluxograma de processo (P&ID) interativo. Cada equipamento é um projeto real e abre uma folha de dados.
+Portfólio estático. A capa oferece os cinco projetos em HTML, inclusive com JavaScript desligado. O fluxograma é uma página opcional. Abrir um case não inicia o tour nem exige um serviço externo.
 
-- **Partir a planta**: liga o fluxo nas tubulações e enche os tanques.
-- **Fazer o tour**: percorre os equipamentos na ordem do processo.
-- **Console**: digite `ajuda` para ver os comandos.
-- **Ler em texto**: o mesmo conteúdo em formato de leitura simples.
+## Arquivos
 
-## Como editar
+- `index.html`: apresentação, contribuição individual em cada projeto, links e contato. Os ids `#openbot`, `#t3`, `#shape`, `#rag` e `#mascot` são endereços diretos.
+- `planta.html`: fluxograma com navegação por teclado, console, tour, filtros e leitura em texto.
+- `assets/links.js`: abre os detalhes de um case por fragmento e mantém os endereços antigos do fluxograma.
+- `assets/data.js` e `assets/app.js`: somente o conteúdo público e a interação da planta. Ao editar o conteúdo, confira também os resumos em `index.html`.
+- `assets/base.css`, `assets/styles.css` e `assets/planta.css`: regras comuns, capa e planta, respectivamente. Atualize `?v=` nos arquivos HTML ao mudar os recursos.
+- `assets/fonts/`: subconjuntos latinos de Archivo e IBM Plex Mono servidos localmente, obtidos de Fontsource 5.2.6. Licenças SIL OFL 1.1 incluídas.
+- `assets/portfolio-luan.png`: imagem de compartilhamento, 1200 × 630. A imagem e o rodapé usam o croqui de `assets/croqui-controle.svg`.
 
-Todo o conteúdo está em `assets/data.js`: equipamentos (`nodes`), tubulações (`pipes`) e indicadores (`gauges`). Cada equipamento tem coordenadas para o desenho largo (`d`) e para o celular (`m`).
+## Prévia
 
-Para mostrar a versão pública do LUAN OS, preencha o campo `demo` do equipamento `TK-501`.
+Abra `index.html` ou sirva a pasta a partir da raiz:
 
-Ao mudar CSS ou JS, troque o `?v=` dos links em `index.html` para os navegadores baixarem a versão nova.
-
-## Rodar localmente
-
-```bash
-python -m http.server 8765 --directory .
+```sh
+python3 -m http.server 8765 --bind 127.0.0.1
 ```
 
-Sem dependências nem etapa de build: HTML, CSS e JavaScript puros, publicados pelo GitHub Pages.
+Navegue até http://127.0.0.1:8765/. Não é necessário instalar dependências, compilar ou configurar chaves. Para testar o fluxograma, use Tab, Enter ou espaço; dentro de cada ficha, ← e → navegam e Esc retorna ao controle de origem. O console aceita `ajuda`.
+
+## GitHub Pages
+
+O conteúdo de publicação fica na raiz, com `.nojekyll`. No repositório `luanalourenco0/luanalourenco0.github.io`, confirme que a fonte escolhida em Settings → Pages corresponde à raiz da branch de produção. Se o domínio mudar, atualize as URLs canônicas e de compartilhamento nas duas páginas. Não há workflow, rastreamento nem chamadas a APIs.

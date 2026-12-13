@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fluxograma dos projetos | Luan Lourenço</title>
+    <meta
+      name="description"
+      content="Versão interativa do portfólio de Luan Lourenço. Explore a formação, a revisão técnica e os projetos com agentes de IA em um fluxograma de processo."
+    />
+    <meta name="author" content="Luan de Almeida Lourenço" />
+    <link rel="canonical" href="https://luanalourenco0.github.io/planta.html" />
+    <meta name="theme-color" content="#f4f1e9" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Luan Lourenço" />
+    <meta property="og:title" content="Fluxograma dos projetos | Luan Lourenço" />
+    <meta
+      property="og:description"
+      content="Versão interativa do portfólio de Luan Lourenço. Explore a formação, a revisão técnica e os projetos com agentes de IA em um fluxograma de processo."
+    />
+    <meta property="og:url" content="https://luanalourenco0.github.io/planta.html" />
+    <meta property="og:image" content="https://luanalourenco0.github.io/assets/portfolio-luan.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Luan Lourenço. Agentes de IA e automação. Croqui de um nó de controle industrial."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Fluxograma dos projetos | Luan Lourenço" />
+    <meta
+      name="twitter:description"
+      content="Versão interativa do portfólio de Luan Lourenço. Explore a formação, a revisão técnica e os projetos com agentes de IA em um fluxograma de processo."
+    />
+    <meta name="twitter:image" content="https://luanalourenco0.github.io/assets/portfolio-luan.png" />
+    <meta
+      name="twitter:image:alt"
+      content="Luan Lourenço. Agentes de IA e automação. Croqui de um nó de controle industrial."
+    />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/base.css?v=13f" />
+    <link rel="stylesheet" href="assets/planta.css?v=13f" />
+
+    <script>
+      try {
+        const theme = localStorage.getItem("planta-tema");
+        if (["light", "dark"].includes(theme)) document.documentElement.dataset.theme = theme;
+      } catch (_) {}
+    </script>
+    <noscript>
+      <style>
+        .sheet,
+        .about,
+        .skip {
+          display: none;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <a class="skip" href="#texto">Pular para a versão em texto</a>
+    <nav class="back" aria-label="Portfólio">
+      <a href="index.html#projetos">← Voltar aos projetos</a>
+      <a href="index.html#contato-tecnico">Contato</a>
+    </nav>
+    <main>
+      <div class="sheet" id="planta">
+        <header class="head">
+          <div class="intro">
+            <div class="id-row">
+              <!-- Foto de perfil: salve como assets/foto.jpg. Sem o arquivo, o espaço some. -->
+              <img
+                class="avatar"
+                src="assets/foto.jpg?v=2"
+                alt="Foto de Luan de Almeida Lourenço"
+                width="64"
+                height="64"
+              />
+              <h1>Planta dos projetos</h1>
+            </div>
+            <p class="lede">
+              Este fluxograma liga minha formação aos projetos de IA. Selecione um equipamento para ver os detalhes ou
+              use o tour para percorrer a planta.
+            </p>
+            <nav class="links" aria-label="Contato">
+              <a href="https://github.com/luanalourenco0">GitHub</a>
+              <a href="https://www.linkedin.com/in/luan-de-almeida">LinkedIn</a>
+              <a href="mailto:luanalmeidasccp@gmail.com">Gmail</a>
+              <a href="#sobre">Sobre mim</a>
+              <button type="button" class="linklike" data-action="texto">Ler em texto</button>
+            </nav>
+          </div>
+
+          <div class="side">
+            <div class="controls">
+              <button type="button" id="run" class="btn btn--run" aria-pressed="false">Partir a planta</button>
+              <button type="button" id="tour" class="btn">Fazer o tour</button>
+              <button type="button" id="theme" class="btn btn--icon" aria-label="Alternar tema da planta">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="5" />
+                  <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+                </svg>
+              </button>
+            </div>
+            <dl class="legend" aria-label="Legenda do desenho">
+              <div>
+                <dt>
+                  <svg viewBox="0 0 40 8"><line x1="0" y1="4" x2="40" y2="4" class="lg lg--process" /></svg>
+                </dt>
+                <dd>Processo</dd>
+              </div>
+              <div>
+                <dt>
+                  <svg viewBox="0 0 40 8"><line x1="0" y1="4" x2="40" y2="4" class="lg lg--utility" /></svg>
+                </dt>
+                <dd>Utilidade</dd>
+              </div>
+              <div>
+                <dt>
+                  <svg viewBox="0 0 40 8"><line x1="0" y1="4" x2="40" y2="4" class="lg lg--signal" /></svg>
+                </dt>
+                <dd>Sinal de controle</dd>
+              </div>
+              <div>
+                <dt>
+                  <svg viewBox="0 0 40 8"><line x1="0" y1="4" x2="40" y2="4" class="lg lg--recycle" /></svg>
+                </dt>
+                <dd>Reciclo</dd>
+              </div>
+            </dl>
+            <div class="filters" role="group" aria-label="Destacar projetos por status">
+              <button type="button" class="filter filter--diario" data-filter="diario" aria-pressed="false">
+                ● Em uso
+              </button>
+              <button type="button" class="filter filter--finalizado" data-filter="finalizado" aria-pressed="false">
+                ✓ Finalizado
+              </button>
+              <button
+                type="button"
+                class="filter filter--desenvolvimento"
+                data-filter="desenvolvimento"
+                aria-pressed="false"
+              >
+                ◐ Em desenvolvimento
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <figure class="drawing">
+          <svg id="plant" class="plant" role="group" aria-label="Fluxograma interativo dos projetos de Luan"></svg>
+          <figcaption class="sr-only">
+            Fluxograma de processo em que cada equipamento representa uma etapa ou um projeto. A mesma informação está
+            na versão em texto.
+          </figcaption>
+        </figure>
+
+        <footer class="foot">
+          <section class="console" aria-label="Console da planta">
+            <ol id="log" class="log" aria-live="polite"></ol>
+            <form id="prompt" class="prompt" autocomplete="off">
+              <label for="cmd" class="ps1">luan@planta:~$</label>
+              <input
+                id="cmd"
+                name="cmd"
+                type="text"
+                spellcheck="false"
+                placeholder="digite ajuda"
+                aria-label="Comando"
+              />
+            </form>
+          </section>
+
+          <ul class="gauges" id="gauges" aria-label="Indicadores"></ul>
+
+          <table class="titleblock">
+            <caption class="sr-only">Carimbo do desenho</caption>
+            <tr>
+              <th scope="row">Projeto</th>
+              <td colspan="3">Portfólio de Luan de Almeida Lourenço</td>
+            </tr>
+            <tr>
+              <th scope="row">Desenho nº</th>
+              <td>LAL-PFD-001</td>
+              <th scope="row">Rev.</th>
+              <td>C, dez/2026</td>
+            </tr>
+            <tr>
+              <th scope="row">Desenho</th>
+              <td>Com auxílio de IA</td>
+              <th scope="row">Formato</th>
+              <td>Interativo</td>
+            </tr>
+            <tr>
+              <th scope="row">Escala</th>
+              <td>Sem escala</td>
+              <th scope="row">Folha</th>
+              <td>1 de 1</td>
+            </tr>
+          </table>
+        </footer>
+      </div>
+
+      <section class="about" id="sobre" aria-label="Sobre mim">
+        <div class="tabs" role="tablist" aria-label="Sobre mim">
+          <button
+            type="button"
+            role="tab"
+            class="tab"
+            id="tab-trabalho"
+            aria-controls="como-trabalho"
+            aria-selected="true"
+          >
+            Como eu trabalho
+          </button>
+          <button
+            type="button"
+            role="tab"
+            class="tab"
+            id="tab-ia"
+            aria-controls="stack-ia"
+            aria-selected="false"
+            tabindex="-1"
+          >
+            Stack
+          </button>
+          <button
+            type="button"
+            role="tab"
+            class="tab"
+            id="tab-idiomas"
+            aria-controls="idiomas"
+            aria-selected="false"
+            tabindex="-1"
+          >
+            Idiomas
+          </button>
+          <button
+            type="button"
+            role="tab"
+            class="tab"
+            id="tab-aprofundar"
+            aria-controls="aprofundar"
+            aria-selected="false"
+            tabindex="-1"
+          >
+            O que quero aprofundar
+          </button>
+          <button
+            type="button"
+            role="tab"
+            class="tab"
+            id="tab-contato"
+            aria-controls="contato"
+            aria-selected="false"
+            tabindex="-1"
+          >
+            Contato
+          </button>
+        </div>
+
+        <div class="panel" role="tabpanel" id="como-trabalho" aria-labelledby="tab-trabalho" tabindex="0">
+          <h2>Como eu trabalho</h2>
+          <p class="notes-sub">Do problema à revisão, sigo três passos.</p>
+          <ol class="general-notes">
+            <li>
+              <b>Defino a entrega.</b>
+              Antes de automatizar, identifico o que entra, o que precisa sair e como vou conferir o resultado.
+            </li>
+            <li>
+              <b>Testo um caso pequeno.</b>
+              Comparo a saída com o critério de aceite. Se algo falha, registro um caso de teste para a próxima
+              revisão.
+            </li>
+            <li>
+              <b>Separo revisão de aprovação.</b>
+              Um agente pode revisar a execução de outro. A decisão de publicar, enviar ou gastar continua comigo.
+            </li>
+          </ol>
+        </div>
+        <div class="panel" role="tabpanel" id="stack-ia" aria-labelledby="tab-ia" tabindex="0" hidden>
+          <h2>Stack</h2>
+          <p class="notes-sub">Ferramentas e linguagens com que já trabalhei.</p>
+          <dl class="stack">
+            <div>
+              <dt>IA e agentes</dt>
+              <dd>
+                <span>LLMs: Claude, GPT e Gemini</span>
+                <span>MCP</span>
+                <span>Claude Code</span>
+                <span>Codex</span>
+                <span>OpenBot</span>
+                <span>Google ADK e LiteLLM</span>
+                <span>Engenharia de prompt e de contexto</span>
+              </dd>
+            </div>
+            <div>
+              <dt>Linguagens</dt>
+              <dd>
+                <span>TypeScript</span>
+                <span>Python</span>
+                <span>SQL</span>
+                <span>Google Apps Script</span>
+                <span>C++</span>
+              </dd>
+            </div>
+            <div>
+              <dt>Backend e dados</dt>
+              <dd>
+                <span>Cloudflare Workers</span>
+                <span>Cloudflare D1 (SQLite)</span>
+                <span>Drizzle ORM</span>
+                <span>esbuild</span>
+                <span>Google Sheets como banco via Apps Script</span>
+                <span>Astro</span>
+              </dd>
+            </div>
+            <div>
+              <dt>Testes e qualidade</dt>
+              <dd>
+                <span>node:test</span>
+                <span>pytest</span>
+                <span>Vitest</span>
+                <span>TypeScript (tsc)</span>
+                <span>Revisão cruzada entre modelos</span>
+              </dd>
+            </div>
+            <div>
+              <dt>Ferramentas</dt>
+              <dd>
+                <span>Git e GitHub</span>
+                <span>Excel avançado</span>
+                <span>Power BI</span>
+                <span>Google Workspace</span>
+                <span>Canva</span>
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="panel" role="tabpanel" id="idiomas" aria-labelledby="tab-idiomas" tabindex="0" hidden>
+          <h2>Idiomas</h2>
+          <p class="notes-sub">Autoavaliação com base no Quadro Europeu Comum de Referência (A1 a C2).</p>
+          <ul class="langs">
+            <li>
+              <div class="lang-head">
+                <b>Português</b>
+                <span>Nativo</span>
+              </div>
+              <div class="scale scale--native" aria-hidden="true">
+                <i>A1</i>
+                <i>A2</i>
+                <i>B1</i>
+                <i>B2</i>
+                <i>C1</i>
+                <i>C2</i>
+              </div>
+              <p>
+                Língua materna. Escrevo propostas, documentação e todas as instruções dos meus agentes em português.
+              </p>
+            </li>
+            <li>
+              <div class="lang-head">
+                <b>Inglês</b>
+                <span>B2, intermediário avançado</span>
+              </div>
+              <div class="scale" style="--lvl: 4" aria-hidden="true">
+                <i>A1</i>
+                <i>A2</i>
+                <i>B1</i>
+                <i>B2</i>
+                <i>C1</i>
+                <i>C2</i>
+              </div>
+              <p>
+                Leio documentação técnica e uso no dia a dia ferramentas de IA cuja documentação só existe em inglês.
+              </p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="panel" role="tabpanel" id="aprofundar" aria-labelledby="tab-aprofundar" tabindex="0" hidden>
+          <h2>Próximas revisões</h2>
+          <p class="notes-sub">O que eu quero aprofundar daqui para a frente.</p>
+          <table class="revisions">
+            <thead>
+              <tr>
+                <th scope="col">Rev.</th>
+                <th scope="col">Descrição</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">B</th>
+                <td>
+                  <b>Orquestração de agentes.</b>
+                  Memória, delegação e avaliação de agentes trabalhando em equipe, sem perder o controle de quem faz o
+                  quê.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">C</th>
+                <td>
+                  <b>Automação de processos de negócio.</b>
+                  Ligar agentes às ferramentas que os times já usam, com n8n e Make, e medir as horas que isso
+                  devolve.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">D</th>
+                <td>
+                  <b>Análise de dados com IA.</b>
+                  Sair da planilha e do Power BI para perguntas em linguagem natural sobre dados reais, com a fonte
+                  sempre à vista.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">E</th>
+                <td>
+                  <b>Produto.</b>
+                  Transformar uma ferramenta que eu uso numa que outra pessoa usa sem eu precisar explicar.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="panel" role="tabpanel" id="contato" aria-labelledby="tab-contato" tabindex="0" hidden>
+          <h2>Fale comigo</h2>
+          <p class="notes-sub">Busco estágio em IA aplicada e automação de processos.</p>
+          <ul class="contacts">
+            <li>
+              <span class="c-label">LinkedIn</span>
+              <a class="c-value" href="https://www.linkedin.com/in/luan-de-almeida">
+                linkedin.com/in/luan-de-almeida
+              </a>
+            </li>
+            <li>
+              <span class="c-label">GitHub</span>
+              <a class="c-value" href="https://github.com/luanalourenco0">github.com/luanalourenco0</a>
+            </li>
+            <li>
+              <span class="c-label">Gmail</span>
+              <a class="c-value" href="mailto:luanalmeidasccp@gmail.com">luanalmeidasccp@gmail.com</a>
+              <button type="button" class="btn c-copy" data-copy="luanalmeidasccp@gmail.com">Copiar e-mail</button>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="texto" class="texto" hidden aria-labelledby="texto-title">
+        <h2 id="texto-title">Versão em texto</h2>
+        <p>O mesmo conteúdo do fluxograma, em ordem de leitura.</p>
+        <div id="texto-list"></div>
+      </section>
+
+      <noscript>
+        <p class="texto">
+          O fluxograma requer JavaScript.
+          <a href="index.html#projetos">Leia os cinco projetos sem JavaScript</a>
+          .
+        </p>
+      </noscript>
+    </main>
+    <dialog id="datasheet" class="datasheet" aria-labelledby="ds-title">
+      <div class="ds-head">
+        <p class="ds-kicker">Folha de dados</p>
+        <h2 id="ds-title" tabindex="-1">
+          <span class="ds-tag"></span>
+          <span class="ds-name"></span>
+        </h2>
+        <button type="button" class="btn btn--icon ds-close" aria-label="Fechar folha de dados">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+      <table class="ds-table" aria-label="Dados do equipamento" tabindex="0"><tbody></tbody></table>
+      <div class="ds-foot">
+        <button type="button" class="btn ds-prev">Anterior</button>
+        <span class="ds-count"></span>
+        <button type="button" class="btn ds-next">Próximo</button>
+      </div>
+    </dialog>
+
+    <script src="assets/data.js?v=13f"></script>
+    <script src="assets/app.js?v=13f"></script>
+  </body>
+</html>
