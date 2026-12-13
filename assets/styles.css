@@ -39,10 +39,14 @@
 .cover-projects:focus-visible { outline-offset: -4px; }
 .cover-sec h2, .tech-contact h2 { font-size: clamp(34px, 5vw, 65px); font-weight: 750; letter-spacing: -.05em; margin: 8px 0 12px; line-height: 1.04; }
 .cases-intro { font-size: 17px; margin: 0 0 26px; color: var(--ink-soft); }
-.cover-cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1px; border: 1px solid #beb5a8; background: #beb5a8; }
-.cover-cards article, .diagram-link {
+.cover-cards { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 1px; border: 1px solid #beb5a8; background: #beb5a8; }
+.cover-cards article {
  display: flex; flex-direction: column; gap: 13px; padding: clamp(18px, 2vw, 28px);
  background: var(--paper); min-width: 0; scroll-margin-top: 24px;
+}
+@media (min-width: 1031px) {
+ .cover-cards article { grid-column: span 2; }
+ .cover-cards article:nth-last-child(-n+2) { grid-column: span 3; }
 }
 .card-meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
 .card-meta small { font-size: 11px; }
@@ -65,10 +69,6 @@
 .shape-demo-board>small { color: #6e3329; font-size: 11px; }
 .shape-demo-example { font-size: 14px; display: grid; gap: 2px; margin-top: 4px; }
 .shape-demo-example span { font-size: 13px; color: var(--ink-soft); }
-.diagram-link { background: #eee9df; justify-content: flex-end; align-items: flex-start; }
-.diagram-link svg { margin-block: auto; max-width: 100%; }
-.diagram-link p { font-size: 19px; max-width: 24ch; line-height: 1.3; font-weight: 550; }
-.diagram-link a { color: var(--ink); }
 .tech-contact {
  display: grid; grid-template-columns: minmax(0, 1fr) minmax(130px, 28%); align-items: end;
  gap: clamp(12px, 3vw, 44px); border-top: 1px solid #c6beb1; padding-block: clamp(34px, 5vw, 66px);
@@ -76,10 +76,17 @@
 .tech-contact h2 { font-size: clamp(38px, 5.4vw, 72px); }
 .tech-contact p:not(.cover-kicker) { margin: 0 0 10px; max-width: 44ch; }
 .tech-contact nav { gap: 0 22px; overflow-wrap: anywhere; }
+.diagram-link {
+ display: inline-flex; align-items: center; min-height: 44px; padding-block: 8px;
+ font: 400 13px/1.5 var(--mono); color: var(--ink-soft); text-decoration-color: #948777;
+}
+.diagram-link:hover { color: var(--accent); text-decoration-color: currentColor; }
 .tech-contact figure { margin: 0; justify-self: end; max-width: 256px; width: 100%; }
 .tech-contact img { display: block; width: 100%; height: auto; opacity: .88; mix-blend-mode: multiply; }
 @media(min-width: 681px) and (max-width: 1030px) {
  .cover-cards { grid-template-columns: repeat(2,minmax(0, 1fr)); }
+ .cover-cards article:last-child { grid-column: 1 / -1; }
+ .cover-cards article:last-child p, .cover-cards article:last-child dl { max-width: 60ch; }
  .cover-graphic>span { font-size: 10px; letter-spacing: 0; }
 }
 @media(max-width: 680px) {
@@ -92,9 +99,6 @@
  .cover-nav nav { gap: 14px; font-size: 12px; }
  .cover-projects { padding-block: 36px; }
  .cover-cards article { padding: 22px 20px 12px; }
- .diagram-link { gap: 5px; padding: 20px; }
- .diagram-link svg { display: none; }
- .diagram-link p { font-size: 16px; max-width: 36ch; }
  .tech-contact { gap: 4px; }
  .tech-contact figure { max-width: 165px; }
  .tech-contact nav a:first-child { width: 100%; }
