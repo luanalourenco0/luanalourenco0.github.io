@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="250" viewBox="0 0 400 250">
+<defs>
+ <pattern id="mesh" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(26)"><path d="M0 0V5" stroke="#60564b" opacity=".32" stroke-width=".65"/></pattern>
+ <pattern id="tight" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-37)"><path d="M0 0V3" stroke="#5d5148" opacity=".33" stroke-width=".6"/></pattern>
+ <linearGradient id="metal" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f5f1e7"/><stop offset=".44" stop-color="#e2ddd0"/><stop offset="1" stop-color="#b5ad9e"/></linearGradient>
+ <radialGradient id="face"><stop stop-color="#fbf8f0"/><stop offset="1" stop-color="#dbd3c4"/></radialGradient>
+ <filter id="rough" x="-.06" y="-.08" width="1.12" height="1.16"><feTurbulence type="fractalNoise" baseFrequency=".12" numOctaves="3" seed="26" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.05"/></filter>
+</defs>
+<g fill="none" stroke="#756d61" opacity=".37" stroke-width=".65">
+ <path d="M25 188l175-49 164 45-171 53zM112 164l163 48M80 173l164 50M150 153l162 47M194 140v97M55 197l165-47M94 207l164-46M130 219l163-46M264 205l89-26M110 110l144 79 90-23M48 139l159 54M186 17v74M167 46h103"/>
+ <path d="M54 164l-15 5m23-2l-16 6m275 8l26 7m-20-12l26 7M41 175v13m300-20v13M187 226v14m8-7l-12 3"/>
+</g>
+<g filter="url(#rough)" fill="none" stroke="#3c372f" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M41 177l156-45 161 44-166 49zM41 177v10l151 45 166-48v-8M192 225v7" fill="#ddd6c8" stroke-width="1.4"/>
+ <path d="M42 178l150 47v7L42 187zM192 225l165-48v8l-165 47z" fill="url(#mesh)" stroke-width=".6"/>
+ <path d="M109 169l45-12 62 18-47 15z" fill="#c8bead" stroke-width="1"/>
+ <path d="M101 164l36-10 28 8-41 13zM124 175v15l41-14v-14M101 164v14l23 12" fill="url(#metal)" stroke-width="1.35"/>
+ <path d="M148 174l30-9 27 8-32 12zM173 185v15l32-12v-15M148 174v15l25 11" fill="url(#metal)" stroke-width="1.25"/>
+ <path d="M134 144l62-18 112 33v20l-112-31-62 19z" fill="url(#metal)" stroke-width="1.45"/>
+ <path d="M135 159l61-19 110 31v8l-110-31-62 19z" fill="url(#tight)" stroke-width=".65"/>
+ <ellipse cx="309" cy="169" rx="6.2" ry="11" transform="rotate(-9 309 169)" fill="#c4bcac" stroke-width="1"/>
+ <path d="M160 147c-8-12-6-26 0-30l33-10c12-3 20 8 22 22 3 13-3 22-8 24l-36 11c-5 0-10-7-11-17Z" fill="url(#metal)" stroke-width="1.65"/>
+ <path d="M170 163l38-12c9-8 7-20 4-28-3-8-4-10-10-14" fill="url(#mesh)" stroke-width=".9"/>
+ <path d="M176 116l27-7 24 10-30 10zM177 115v-34l26-8v36M203 73l22 7v39l-22-10M177 82l21 7 27-9M198 89v40" fill="url(#metal)" stroke-width="1.35"/>
+ <path d="M198 90l27-9v37l-27 10z" fill="url(#mesh)" stroke-width=".65"/>
+ <path d="M179 80c-17-11-25-28-19-45 5-13 17-21 28-19l23 6c12 4 18 19 13 36-4 15-16 26-28 29Z" fill="url(#metal)" stroke-width="1.7"/>
+ <path d="M207 23c13 4 19 19 14 34-4 16-16 26-28 26l-16-5" stroke-width="1.1"/>
+ <ellipse cx="189" cy="51" rx="27" ry="34" transform="rotate(18 189 51)" fill="url(#face)" stroke-width="1.55"/>
+ <ellipse cx="189" cy="51" rx="22" ry="28" transform="rotate(18 189 51)" fill="none" stroke-width=".8" />
+ <path d="M174 65l-4 4m1-12l-4 1m5-12l-4-1m8-9l-3-2m11-7l-2-5m11 4l1-5m7 8l3-4m1 10l4-2m-2 11h5m-8 11l4 2m-10 6l4 4M189 51l10-16" stroke-width="1.1"/>
+ <circle cx="189" cy="51" r="2.3" fill="#554c40" stroke-width=".65"/>
+ <path d="M228 148c6-13 8-21 19-23l31-8 23 8v31l-32 9-23-8v-32m1 1l23 7 31-8m-31 8v31" fill="url(#metal)" stroke-width="1.3"/>
+ <path d="M270 134l30-8v30l-30 8z" fill="url(#mesh)" stroke-width=".7"/>
+ <path d="M274 143l19-6v9l-19 6zM239 153c-23 9-41 17-67 27m117-46l5-1m-17 21l9-3" stroke-width="1.2"/>
+ <path d="M115 173c11 3 18 3 27 0m10-5c9-3 17-2 24 1m29 23l17-6m24 17l14-4m55-39l14-4" stroke-width=".8" opacity=".65"/>
+</g>
+</svg>

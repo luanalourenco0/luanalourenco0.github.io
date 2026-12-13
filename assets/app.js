@@ -7,16 +7,16 @@
   const byTag = new Map(P.nodes.map((n) => [n.tag, n]));
   const svg = document.getElementById("plant");
   const mq = window.matchMedia("(max-width: 820px)");
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const VIEW = { d: "0 0 1600 850", m: "0 0 400 1900" };
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const VIEW = { d: "0 0 1600 850", m: "0 -60 400 2100" };
 
   // Meia altura de cada símbolo, usada para posicionar os rótulos abaixo dele.
   const HALF = { tank: 50, column: 115, reactor: 70, exchanger: 46, valve: 18, control: 42, feed: 24, compressor: 42, outlet: 26 };
   // Meia largura de cada símbolo, usada para o personagem parar ao lado do equipamento.
   const HALF_W = { tank: 48, column: 34, reactor: 62, exchanger: 46, valve: 30, control: 62, feed: 60, compressor: 42, outlet: 64 };
-  const STATUS_TEXT = { diario: "● uso diário", finalizado: "✓ finalizado", desenvolvimento: "◐ em desenvolvimento" };
+  const STATUS_TEXT = { diario: "● em uso", finalizado: "✓ finalizado", desenvolvimento: "◐ em desenvolvimento" };
   const STATUS_LONG = {
-    diario: "Uso diário: uso isso todo dia",
+    diario: "Em uso",
     finalizado: "Finalizado: entregue e concluído",
     desenvolvimento: "Em desenvolvimento: já funciona em parte e continua evoluindo",
   };
@@ -35,7 +35,7 @@
       case "tank":
         return `<clipPath id="${clip}"><rect x="-48" y="-50" width="96" height="100" rx="24"/></clipPath>
           <rect class="eq" x="-48" y="-50" width="96" height="100" rx="24"/>
-          <rect class="liquid" clip-path="url(#${clip})" x="-48" y="-50" width="96" height="100" style="--lvl:${lvl}"/>
+          <g clip-path="url(#${clip})"><rect class="liquid" x="-48" y="-50" width="96" height="100" style="--lvl:${lvl}"/></g>
           <rect class="eq-line" x="-48" y="-50" width="96" height="100" rx="24"/>
           <line class="eq-thin" x1="-48" y1="-26" x2="48" y2="-26"/><line class="eq-thin" x1="-48" y1="26" x2="48" y2="26"/>`;
       case "column": {
@@ -107,7 +107,6 @@
     }
   }
   const toD = (pts) => "M" + pts.map((p) => p.join(",")).join(" L");
-  const lengthOf = (pts) => pts.slice(1).reduce((acc, p, i) => acc + Math.abs(p[0] - pts[i][0]) + Math.abs(p[1] - pts[i][1]), 0);
 
   function el(name, attrs) {
     const e = document.createElementNS(NS, name);
@@ -116,7 +115,7 @@
   }
 
   // ---------- Render ----------
-  function render(animate) {
+  function render() {
     svg.setAttribute("viewBox", VIEW[layout]);
     svg.classList.toggle("plant--d", layout === "d");
     svg.textContent = "";
@@ -125,13 +124,10 @@
     const gNodes = el("g", { class: "nodes" });
     svg.append(gPipes, gFlows, gNodes);
 
-    P.pipes.forEach((pipe, i) => {
+    P.pipes.forEach((pipe) => {
       const pts = points(pipe);
       const d = toD(pts);
-      const len = lengthOf(pts);
       const path = el("path", { d, class: `pipe pipe--${pipe.type}`, "data-from": pipe.from, "data-to": pipe.to });
-      path.style.setProperty("--len", len);
-      path.style.setProperty("--delay", 0.15 + i * 0.06 + "s");
       gPipes.append(path);
       if (pipe.type !== "signal" && pipe.type !== "planned") {
         gFlows.append(el("path", { d, class: `flow flow--${pipe.type}` }));
@@ -157,7 +153,7 @@
       }
     });
 
-    const order = P.tour;
+
     P.nodes.forEach((n) => {
       const [x, y] = n[layout];
       const g = el("g", {
@@ -169,7 +165,6 @@
         "data-tag": n.tag,
         "aria-label": `${n.tag}, ${n.name}. Abrir folha de dados`,
       });
-      g.style.setProperty("--delay", 0.1 + order.indexOf(n.tag) * 0.07 + "s");
       const h = HALF[n.kind];
       const halo = el("rect", { class: "halo", x: -74, y: -h - (n.kind === "reactor" ? 40 : n.kind === "valve" ? 46 : 8), width: 148, height: h * 2 + 90 + (n.kind === "reactor" ? 32 : n.kind === "valve" ? 38 : 0), rx: 6 });
       g.append(halo);
@@ -196,15 +191,11 @@
       gNodes.append(g);
     });
 
-    if (animate && !reduced) {
-      svg.classList.add("is-drawing");
-      setTimeout(() => svg.classList.remove("is-drawing"), 2600);
-    }
     if (current) mark(current.tag);
     buildChar();
     const start = current ? current.tag : charTag || (layout === "d" ? "F-001" : "TK-101");
     charTag = null;
-    placeChar(start, false, current ? sayFor(current) : ["Oi! Eu sou o Luan.", "Clique em mim ou num equipamento."]);
+    placeChar(start, false, current ? sayFor(current) : ["Oi! Eu sou o Luan.", "Toque para explorar."]);
   }
 
   // ---------- Personagem: o Luan de jaleco que anda até cada equipamento ----------
@@ -238,7 +229,7 @@
     </g>`;
   const CHAR_H = 100; // altura do desenho em unidades do personagem
   const SAY = {
-    diario: "Uso isso todo dia.",
+    diario: "Em uso.",
     finalizado: "Esse já foi entregue.",
     desenvolvimento: "Ainda estou construindo.",
   };
@@ -283,7 +274,7 @@
     const p = spot(charTag);
     // Balão acima da cabeça; se sair do desenho pelo topo, vai para o lado.
     const topAbs = p.y - (CHAR_H + h + 14) * p.s;
-    const forceSide = topAbs < 4;
+    const forceSide = topAbs < (layout === "m" ? -56 : 4);
     const sideY = -CHAR_H - 4, topY = -CHAR_H - h - 12;
     // Mantém o balão dentro da largura do desenho.
     const vbW = layout === "d" ? 1600 : 400;
@@ -344,7 +335,7 @@
     charTag = tag;
     const p = spot(tag);
     const dist = prev ? Math.hypot(p.x - prev.x, p.y - prev.y) : 0;
-    const dur = animate && !reduced ? Math.min(1.6, Math.max(0.45, dist / 520)) : 0;
+    const dur = animate && !motion.matches ? Math.min(1.6, Math.max(0.45, dist / 520)) : 0;
     ch.style.transitionDuration = dur + "s";
     ch.style.transform = `translate(${p.x}px, ${p.y}px)`;
     ch.querySelector(".ch-body").setAttribute("transform", `scale(${p.s * p.face} ${p.s})`);
@@ -407,14 +398,14 @@
       ...(n.extra || []).map(([k, v]) => [esc(k), esc(v)]),
       [n.instruments === "contact" ? "Canais" : "Instrumentos", n.instruments === "contact" ? contactList() : esc(n.instruments)],
       ["Notas", esc(n.notes)],
-      ...(n.demo ? [["Demo", `<a href="${esc(n.demo)}">Abrir a versão pública</a>`]] : []),
+      ...(n.repo ? [["Código", `<a href="${esc(n.repo)}">Ver repositório no GitHub</a>`]] : []),
     ];
   }
 
   function open(tag, fromEl) {
     const n = byTag.get(tag);
     if (!n) return false;
-    if (!ds.classList.contains("is-open")) returnFocus = fromEl || document.activeElement;
+    if (!ds.open) returnFocus = fromEl || document.activeElement;
     current = n;
     ds.querySelector(".ds-tag").textContent = n.tag;
     ds.querySelector(".ds-name").textContent = n.name;
@@ -423,9 +414,7 @@
     ds.querySelector(".ds-count").textContent = `${i + 1} de ${P.tour.length}`;
     ds.querySelector(".ds-prev").disabled = i <= 0;
     ds.querySelector(".ds-next").disabled = i >= P.tour.length - 1;
-    ds.classList.add("is-open");
-    ds.removeAttribute("inert");
-    ds.setAttribute("aria-hidden", "false");
+    if (!ds.open) ds.showModal();
     ds.querySelector("table").scrollTop = 0;
     mark(tag);
     placeChar(tag, true, sayFor(n));
@@ -433,16 +422,19 @@
     return true;
   }
   function close() {
-    if (!ds.classList.contains("is-open")) return;
-    ds.classList.remove("is-open");
-    ds.setAttribute("aria-hidden", "true");
-    ds.setAttribute("inert", "");
+    if (ds.open) ds.close();
+  }
+  ds.addEventListener("close", () => {
+    if (ds.open) return;
     svg.querySelectorAll(".node.is-selected").forEach((g) => g.classList.remove("is-selected"));
     current = null;
-    const target = returnFocus && document.contains(returnFocus) ? returnFocus : null;
-    if (target) target.focus({ preventScroll: true });
+    const target = returnFocus?.isConnected ? returnFocus : document.getElementById("tour");
+    target.focus();
     returnFocus = null;
-  }
+  });
+  ds.addEventListener("click", (event) => {
+    if (event.target === ds && event.clientX < ds.getBoundingClientRect().left) close();
+  });
   function step(delta) {
     if (!current) return;
     const i = P.tour.indexOf(current.tag) + delta;
@@ -452,8 +444,8 @@
   ds.querySelector(".ds-prev").addEventListener("click", () => step(-1));
   ds.querySelector(".ds-next").addEventListener("click", () => step(1));
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") close();
-    if (ds.classList.contains("is-open") && e.target.tagName !== "INPUT") {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (ds.open && e.target.tagName !== "INPUT") {
       if (e.key === "ArrowRight") step(1);
       if (e.key === "ArrowLeft") step(-1);
     }
@@ -469,7 +461,7 @@
   }
   runBtn.addEventListener("click", () => {
     setRunning(!running);
-    log(running ? "Planta em operação. Bombas ligadas, tanques enchendo." : "Planta parada. Nada se perde: o estado fica no Cérebro-Luan.");
+    log(running ? "Planta em operação. Bombas ligadas, tanques enchendo." : "Planta parada.");
   });
 
   document.getElementById("tour").addEventListener("click", (e) => {
@@ -496,7 +488,7 @@
   }
   function showText() {
     texto.hidden = false;
-    texto.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+    texto.scrollIntoView({ behavior: motion.matches ? "auto" : "smooth" });
     document.getElementById("texto-title").setAttribute("tabindex", "-1");
     document.getElementById("texto-title").focus({ preventScroll: true });
   }
@@ -505,7 +497,7 @@
     if (!running) setRunning(true);
     open(b.dataset.open, b);
   }));
-  document.querySelector(".skip").addEventListener("click", () => { texto.hidden = false; });
+
 
   // ---------- Filtro por status na legenda ----------
   const filters = [...document.querySelectorAll("[data-filter]")];
@@ -534,13 +526,14 @@
   }
   function showPanel(id) {
     if (id === "sobre") {
-      document.getElementById("sobre").scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+      tabs.find((t) => t.getAttribute("aria-selected") === "true")?.focus({ preventScroll: true });
+      document.getElementById("sobre").scrollIntoView({ behavior: motion.matches ? "auto" : "smooth" });
       return true;
     }
     const tab = tabs.find((t) => t.getAttribute("aria-controls") === id);
     if (!tab) return false;
-    selectTab(tab, false);
-    document.getElementById("sobre").scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+    selectTab(tab, true);
+    document.getElementById("sobre").scrollIntoView({ behavior: motion.matches ? "auto" : "smooth" });
     return true;
   }
   tabs.forEach((t, i) => {
@@ -556,7 +549,16 @@
   document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener("click", (e) => {
     if (showPanel(a.getAttribute("href").slice(1))) e.preventDefault();
   }));
-  if (location.hash) showPanel(location.hash.slice(1));
+  function goToSection() {
+    const id = location.hash.slice(1);
+    if (id === "texto") showText();
+    else if (id) showPanel(id);
+  }
+  window.addEventListener("hashchange", goToSection);
+  document.querySelector(".skip").addEventListener("click", (event) => {
+    event.preventDefault();
+    showText();
+  });
 
   document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
     try {
@@ -612,7 +614,7 @@
       log("Comandos: sobre, lista, abrir <tag ou nome>, tour, partir, parar, trabalho, idiomas, contato, stack, tema, texto, limpar.");
     },
     sobre() {
-      log("Luan, estudante de Engenharia Química na UFSC (conclusão prevista em 2028.1). Uso IA como alavanca para construir ferramentas de ponta a ponta, com revisão cruzada e aprovação humana.");
+      log("Luan, estudante de Engenharia Química na UFSC. Desenvolvo aplicações com agentes de IA, revisão cruzada e aprovação humana.");
     },
     lista() { logTags("Equipamentos:", P.tour); },
     ls() { COMMANDS.lista(); },
@@ -633,7 +635,7 @@
     trabalho() { showPanel("como-trabalho"); log("Abrindo: como eu trabalho."); },
     idiomas() { showPanel("idiomas"); log("Português nativo. Inglês B2."); },
     stack() {
-      log("Claude Code, Codex, Claude, ChatGPT e Gemini; MCP; TypeScript, Cloudflare D1 e Drizzle; Python; Google Apps Script e Planilhas; Canva; Git. Ainda não usei n8n, Make ou Zapier em produção.");
+      showPanel("stack-ia");
     },
     tema() { document.getElementById("theme").click(); },
     texto() { showText(); },
@@ -656,7 +658,7 @@
     log("$ " + raw, "you");
     const [cmd, ...rest] = raw.split(/\s+/);
     const fn = COMMANDS[cmd.toLowerCase()];
-    if (fn) fn(rest.join(" "));
+    if (Object.hasOwn(COMMANDS, cmd.toLowerCase())) fn(rest.join(" "));
     else if (find(raw)) open(find(raw).tag, input);
     else log(`Comando não reconhecido: ${cmd}. Digite ajuda.`, "warn");
   });
@@ -666,10 +668,14 @@
   });
 
   // ---------- Início ----------
-  mq.addEventListener("change", () => { layout = mq.matches ? "m" : "d"; render(false); });
-  render(true);
+  mq.addEventListener("change", () => { layout = mq.matches ? "m" : "d"; render(); });
+  render();
   buildText();
-  log("Planta Luan, revisão B. Desenho carregado.");
+  log("Planta Luan, revisão C. Desenho carregado.");
   logTags("Clique num equipamento, digite ajuda, ou comece por", ["T-201", "R-301", "TK-501"]);
-  setTimeout(() => setRunning(true), reduced ? 0 : 2200);
+  motion.addEventListener("change", () => {
+    if (motion.matches) setRunning(false);
+    render();
+  });
+  goToSection();
 })();

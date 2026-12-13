@@ -1,193 +1,535 @@
-// Conteúdo do fluxograma. Cada equipamento é um projeto ou um bloco da trajetória.
-// status: "diario" (uso todo dia), "finalizado" (entregue), "desenvolvimento" (funciona em parte, ainda evoluindo).
-// Sem status: blocos da trajetória que não são projetos.
-// Coordenadas: d = desenho largo (viewBox 1600x850), m = celular (viewBox 400x1900).
-
+// Dados públicos do fluxograma.
 window.PLANT = {
-  person: {
-    name: "Luan de Almeida Lourenço",
-    email: "luanalmeidasccp@gmail.com",
-    linkedin: "https://www.linkedin.com/in/luan-de-almeida",
-    github: "https://github.com/luanalourenco0",
+  "person": {
+    "name": "Luan de Almeida Lourenço",
+    "email": "luanalmeidasccp@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/luan-de-almeida",
+    "github": "https://github.com/luanalourenco0"
   },
-
-  // Ordem do tour guiado.
-  tour: ["TK-101", "CR-102", "F-001", "T-201", "R-301", "E-401", "XV-450",
-         "TK-501", "TK-505", "TK-502", "TK-503", "TK-504", "N-900"],
-
-  nodes: [
-    {
-      tag: "TK-101", kind: "tank", name: "Formação", 
-      d: [140, 120], m: [100, 90],
-      service: "Base técnica que abastece a planta inteira.",
-      inputs: "Técnico em Química (ETEC de Suzano, 2015–2017), com um ano como auxiliar de laboratório.",
-      outputs: "Engenharia Química na UFSC, com conclusão prevista para 2028.1. Raciocínio de processo: balanço, gargalo, controle e segurança.",
-      instruments: "Excel avançado, Power BI, Python e C++ básicos, inglês B2",
-      notes: "Penso em sistemas de IA como penso em uma planta: o que entra, o que sai, onde controlar e onde travar.",
-    },
-    {
-      tag: "CR-102", kind: "control", name: "Liderança", status: "finalizado",
-      d: [330, 120], m: [300, 90],
-      service: "Sala de controle: gente, dinheiro e eventos de verdade.",
-      inputs: "Presidente da ATEQA (2022), diretor de eventos da ATCTC (2022–2023), assessor de eventos do CONEEQ (2021), trainee da CONAQ Empresa Júnior (2022).",
-      outputs: "Na ATEQA, o caixa passou de cerca de R$ 4.000 para R$ 12.500 em um ano, com parcerias e eventos.",
-      instruments: "Gestão financeira, coordenação de equipes, negociação de parcerias, logística de eventos",
-      notes: "A mesma lógica que uso com agentes: dividir papéis, definir quem aprova e acompanhar o resultado.",
-    },
-    {
-      tag: "F-001", kind: "feed", name: "Problemas reais", 
-      d: [110, 430], m: [70, 330],
-      service: "A matéria-prima: rotina, negócio da família, faculdade e carreira.",
-      inputs: "E-mails e agenda espalhados, vagas para triar, posts para produzir, clientes para prospectar, entregas técnicas da faculdade.",
-      outputs: "Problemas com dono, escopo e critério de pronto, que entram na coluna de contexto.",
-      instruments: "Conversa, anotação e uma pergunta: isso dá para automatizar sem perder o controle?",
-      notes: "Nada aqui é exercício. Cada projeto à direita começou como um incômodo de verdade.",
-    },
-    {
-      tag: "T-201", kind: "column", name: "Cérebro-Luan", status: "diario",
-      d: [330, 430], m: [200, 330],
-      service: "Coluna de destilação de contexto: uma fonte única de verdade para todos os agentes.",
-      inputs: "Notas que chegam de Claude, ChatGPT, Codex e dos bots, cada uma num arquivo de inbox com origem, decisão, evidência e próximo passo.",
-      outputs: "index.md (estado atual), log.md (histórico) e uma ficha por projeto. Um único agente edita; os outros só leem e propõem.",
-      instruments: "Markdown, OneDrive, AGENTS.md e CLAUDE.md, pacotes de contexto para Claude e Gemini",
-      notes: "Resolve o problema de cada IA saber uma versão diferente da história. Separa sempre planejado, preparado, executado e verificado.",
-    },
-    {
-      tag: "R-301", kind: "reactor", name: "Equipe de agentes", status: "desenvolvimento",
-      d: [590, 430], m: [200, 620],
-      service: "Reator multiagente: 17 agentes no OpenBot, cada um com papel, modelo e limite de permissão próprios, conversando num canal comum.",
-      inputs: "Luffy (Claude Haiku) é o chefe de gabinete e porta de entrada; Nami planeja, Franky implementa, Zoro (Codex) revisa sem poder editar e Usopp testa como usuário. Há agentes para Instagram, LinkedIn, X, vídeo, pesquisa, finanças, prospecção e restauração de fotos.",
-      outputs: "Trabalho dividido por papel, com um registro de aprovações: cada pedido, OK e entrega fica anotado com data e evidência.",
-      extra: [
-        ["Redes sociais", "Envelope de autonomia escrito: o agente do Instagram publica sozinho dentro de regras fixas; no X e no LinkedIn os agentes montam a fila da semana e só publicam depois de um OK meu. Curtir, seguir, mandar mensagem ou mexer em perfil é sempre pedido por ação."],
-        ["Bot do X", "Fila de posts com contagem de caracteres, divisão em thread e log, escrita a partir de amostras da minha própria voz."],
-        ["Restauração de fotos", "Ferramenta local para restaurar fotos antigas sem alterar o rosto da pessoa. Ainda em teste: reprovada na revisão interna para venda por cor escura e checagem de identidade pouco confiável."],
-        ["Modelos", "Claude (Haiku, Sonnet e Opus), GPT via Codex, Gemini e Grok, escolhidos por custo e papel para caber nos planos que eu já pago."],
-      ],
-      instruments: "OpenBot, Claude Code, Codex, Gemini, Grok, MCP, Markdown",
-      notes: "Em desenvolvimento: Luffy, os agentes de redes sociais e a revisão do Zoro já trabalham no dia a dia; outros agentes ainda estão em teste.",
-    },
-    {
-      tag: "E-401", kind: "exchanger", name: "Revisão cruzada", status: "diario",
-      d: [820, 430], m: [200, 820],
-      service: "Trocador de calor entre modelos: um constrói, outro critica.",
-      inputs: "Claude Code implementa em branch própria, roda testes e entrega um resumo com riscos e o que não foi testado.",
-      outputs: "Codex revisa de forma independente. Correções voltam ao reator pela linha de reciclo até passar.",
-      instruments: "Claude Code, Codex, Git, testes automatizados",
-      notes: "Dois provedores diferentes erram de jeitos diferentes. É isso que torna a revisão útil.",
-    },
-    {
-      tag: "XV-450", kind: "valve", name: "Intertravamento humano", status: "diario",
-      d: [1010, 430], m: [200, 990],
-      service: "Válvula que só abre com aprovação explícita: da ação em si ou da regra escrita que a libera.",
-      inputs: "Qualquer ação irreversível ou externa: enviar, publicar, agendar, fazer merge, deploy ou gastar.",
-      outputs: "Ação liberada com registro de quem aprovou e quando. Onde eu já aprovei regras escritas, como nos posts de rotina do Instagram, o agente age dentro delas; o que foge da regra volta para mim. Sem nenhuma das duas aprovações, a linha fica fechada.",
-      instruments: "Regras escritas em AGENTS.md e CLAUDE.md, pedidos de permissão nas ferramentas MCP",
-      notes: "Este portfólio passou por ela: foi construído por IA e só foi publicado depois que eu revisei.",
-    },
-    {
-      tag: "TK-501", kind: "tank", name: "LUAN OS", status: "diario",
-      d: [1300, 140], m: [110, 1150],
-      service: "Meu painel diário: agenda, tarefas, prazos, resumos de e-mail e radar de vagas num só lugar, que qualquer agente meu também consegue ler.",
-      problem: "Começar o dia abrindo cinco abas e perguntando a cada IA o que eu tinha para fazer. Cada uma respondia com um pedaço diferente.",
-      inputs: "Rotinas agendadas leem calendário e Gmail em modo somente leitura e publicam snapshots. O painel valida cada um antes de aceitar.",
-      outputs: "Painel que se atualiza sozinho às 07h e às 19h, e um servidor MCP para Claude e outros agentes consultarem e mexerem nas tarefas.",
-      extra: [
-        ["Arquitetura", "Worker em TypeScript com banco D1 (SQLite) como fonte única da verdade. Snapshots de agenda, resumos e vagas são importados sem nunca regredir um registro mais novo."],
-        ["MCP", "15 ferramentas entre leitura e escrita controlada: agenda, prazos, tarefas, briefing, radar de vagas, saúde do sistema e importação de capturas. Cada escrita leva ID de operação e número de revisão para não duplicar nem sobrescrever."],
-        ["Radar de vagas", "Pontuação explicável de 0 a 100, filtros por senioridade, cargo, modalidade e local, e deduplicação de anúncios. Uma busca manual consulta os alertas do Gmail só quando eu peço."],
-        ["Interface", "Redesenho \"Noite de lua\": a home mostra o dia como uma linha do tempo com filtro por área, o radar abre cada vaga em uma gaveta de detalhes e a captura rápida cria tarefas com atalhos, com tema claro e escuro e navegação pensada para o celular."],
-        ["Decisões", "Fonte indisponível vira erro explícito, nunca lista vazia fingindo ser fato. Dado antigo vem marcado como desatualizado. O radar de vagas só sugere e nunca se candidata sozinho."],
-        ["Prazo", "Primeira versão em três sprints, entre 22/09 e 02/10/2026. Desde então, mais de 80 versões publicadas."],
-        ["Qualidade", "Mais de 590 testes automatizados (node:test) cobrindo validadores, importação, MCP, escritas, datas e interface, além de checagem de tipos com tsc."],
-      ],
-      instruments: "TypeScript, Cloudflare Workers e D1, Drizzle ORM, esbuild, node:test, MCP, Claude Code e Codex",
-      notes: "Uso todo dia. A versão pessoal é privada porque lida com meus dados; a demonstração pública usa dados fictícios e pode ser testada à vontade.",
-      // Preencher com a URL da versão pública quando ela for publicada; vazio esconde a linha.
-      demo: "https://luanalourenco0.github.io/luan-os-demo/",
-    },
-    {
-      tag: "TK-505", kind: "tank", name: "App fitness", status: "desenvolvimento",
-      d: [1300, 710], m: [110, 1630],
-      service: "App de acompanhamento de treino e dieta: eu registro pelo chat do Telegram ou pela interface do app, e tudo cai numa planilha que monta o painel, as semanas e a progressão de carga.",
-      problem: "Planilha de treino que ninguém preenche: abrir o Sheets na academia, achar a linha certa e digitar carga por carga.",
-      inputs: "Mensagem em linguagem natural (\"supino 4x10 com 30 kg\", \"almocei arroz, feijão e frango\") ou os formulários de treino e refeição do app.",
-      outputs: "Planilha preenchida com confirmação na hora, botões de desfazer e corrigir, e as telas Hoje, Painel, Semanas e Progressão.",
-      extra: [
-        ["Arquitetura", "Agente em Python (Google ADK e LiteLLM, Gemini por padrão) que nunca escreve direto na planilha: tudo passa por uma API em Apps Script que aceita só JSON validado, devolve todos os erros de uma vez e não grava nada se algo estiver errado."],
-        ["Interface", "App com o Pulso, um treinador animado que dá dicas, abas de treino e refeição, escolha da data e revisão antes de enviar. Funciona em modo prévia fora do Telegram, com catálogo de exemplo."],
-        ["Confiabilidade", "Cada escrita leva um ID de requisição para não duplicar em reenvios, mensagens repetidas do Telegram são ignoradas e cada chamada ao modelo tem prazo, com um segundo modelo de reserva quando o primeiro falha."],
-        ["Qualidade", "Cerca de 900 testes automatizados (pytest e Node), lint e checagem de tipos, todos rodando sem rede e sem conta Google."],
-        ["Origem", "Começou em parceria com o Breno Moreira em setembro de 2026. Hoje eu cuido de transformar o projeto em app, com interface própria, num repositório meu."],
-      ],
-      instruments: "Python, Google ADK, LiteLLM, Gemini, Google Apps Script, Google Sheets, Telegram, JavaScript, pytest, Claude Code e Codex",
-      notes: "Em desenvolvimento: o registro pelo chat já funciona; a interface está virando um app de verdade.",
-      demo: "https://luanalourenco0.github.io/shape-miniapp/",
-    },
-    {
-      tag: "TK-502", kind: "tank", name: "Luz & Encanto", status: "finalizado",
-      d: [1480, 300], m: [290, 1150],
-      service: "Criação de marca a partir de produtos reais, 100% feita por agentes de IA, para o artesanato da minha mãe (@luz.encanto.artesanal).",
-      inputs: "Fotos dos produtos reais que ela faz à mão.",
-      outputs: "Identidade da marca, capa e destaques do perfil, artes e legendas dos posts, tudo produzido por agentes. Os posts de rotina saem dentro de regras que eu aprovei; o que foge delas passa por aprovação antes de ir ao ar.",
-      instruments: "Codex, Canva, Meta Business Suite e um agente dedicado (Sanji) que publica sozinho dentro de regras escritas",
-      notes: "Da foto do produto ao post no ar, sem designer: os agentes criam, e o que foge das regras passa por aprovação.",
-    },
-    {
-      tag: "TK-503", kind: "tank", name: "Criação de sites com agentes de IA", status: "desenvolvimento",
-      d: [1300, 400], m: [110, 1390],
-      service: "Pequeno negócio: sites para profissionais autônomos, construídos com agentes de IA.",
-      inputs: "O que o profissional precisa mostrar on-line e como os clientes dele procuram esse serviço.",
-      outputs: "Sites prontos, mais o kit comercial: planilha de prospecção, roteiro de abordagem, proposta e material de divulgação.",
-      extra: [
-        ["Primeiro cliente", "Site de uma podóloga em Mogi das Cruzes, em Astro estático: uma página por queixa do paciente, dados do negócio num único arquivo, aviso de cookies e um build de publicação que falha se ainda houver informação não confirmada. Em revisão final com a cliente."],
-        ["Redes da cliente", "Um agente repagina o Instagram dela e publica o lote da semana depois do meu OK."],
-      ],
-      instruments: "Claude Code, Codex, Astro, Vitest, Google Drive e Planilhas",
-      notes: "Eu cuido da prospecção e da venda. Nenhum contato com cliente sai sem a minha revisão, e nenhum dado vai ao ar sem ser confirmado por ela.",
-    },
-    {
-      tag: "TK-504", kind: "tank", name: "IA na engenharia", status: "diario",
-      d: [1480, 560], m: [290, 1390],
-      service: "Agentes de IA aplicados ao trabalho técnico de um engenheiro químico.",
-      inputs: "Problemas de engenharia: fluxogramas de processo, balanços, cálculos de fenômenos de transporte, relatórios e documentação técnica.",
-      outputs: "Entregas técnicas mais rápidas e conferidas: fluxogramas corrigidos e validados por script, resoluções revisadas passo a passo e documentos no padrão exigido.",
-      instruments: "Claude, Codex, Python, Visio, PDF",
-      notes: "A IA acelera, mas não assina: todo resultado é conferido contra a referência e a teoria antes da entrega. Faz parte da minha rotina de estudo e de trabalho.",
-    },
-    {
-      tag: "N-900", kind: "outlet", name: "Fale comigo", 
-      d: [1010, 640], m: [200, 1820],
-      service: "Bocal de saída: o produto vai para você.",
-      inputs: "Uma vaga, um problema de negócio ou uma ideia para automatizar.",
-      outputs: "Uma conversa. Respondo por e-mail ou LinkedIn.",
-      instruments: "contact",
-      notes: "Estou buscando estágio a partir de 2027 em times que constroem com IA.",
-    },
+  "tour": [
+    "TK-101",
+    "CR-102",
+    "F-001",
+    "T-201",
+    "R-301",
+    "E-401",
+    "XV-450",
+    "TK-501",
+    "TK-505",
+    "TK-502",
+    "TK-503",
+    "TK-504",
+    "N-900"
   ],
-
-  // Tipos de linha: process (processo), utility (utilidade), signal (sinal), recycle (reciclo).
-  pipes: [
-    { from: "TK-101", to: "T-201", type: "utility", d: { route: "vhv", mid: 250 }, m: { route: "vhv", mid: 190 } },
-    { from: "CR-102", to: "T-201", type: "utility", d: { route: "v" }, m: { route: "vhv", mid: 190 } },
-    { from: "CR-102", to: "R-301", type: "signal", d: { route: "hv" }, m: { pts: [[300, 90], [370, 90], [370, 580], [262, 580]] } },
-    { from: "F-001", to: "T-201", type: "process", d: { route: "h" }, m: { route: "h" } },
-    { from: "T-201", to: "R-301", type: "process", d: { route: "h" }, m: { route: "v" } },
-    { from: "R-301", to: "E-401", type: "process", d: { route: "h" }, m: { route: "v" } },
-    { from: "E-401", to: "R-301", type: "recycle", label: "reciclo de correções",
-      d: { pts: [[820, 430], [820, 300], [630, 300], [630, 430]] }, m: { pts: [[200, 820], [40, 820], [40, 620], [138, 620]] } },
-    { from: "E-401", to: "XV-450", type: "process", d: { route: "h" }, m: { route: "v" } },
-    { from: "XV-450", to: "N-900", type: "process", d: { route: "v" }, m: { route: "v" } },
-    ...["TK-501", "TK-502", "TK-503", "TK-504", "TK-505"].map((t, i) => ({
-      from: "XV-450", to: t, type: "process",
-      d: { route: "hvh", mid: 1160 },
-      m: { trunk: i % 2 === 0 ? 20 : 380, split: 1070 },
-    })),
+  "nodes": [
+    {
+      "tag": "TK-101",
+      "kind": "tank",
+      "name": "Formação",
+      "d": [
+        140,
+        120
+      ],
+      "m": [
+        100,
+        90
+      ],
+      "service": "Base técnica que abastece a planta inteira.",
+      "inputs": "Técnico em Química (ETEC de Suzano, 2015–2017), com um ano como auxiliar de laboratório.",
+      "outputs": "Graduação em Engenharia Química em andamento na UFSC. Minha formação orienta como identifico gargalos e pontos de controle.",
+      "instruments": "Excel avançado, Power BI, Python e C++ básicos, inglês B2",
+      "notes": "Penso em sistemas de IA como penso em uma planta: o que entra, o que sai, onde controlar e onde travar."
+    },
+    {
+      "tag": "CR-102",
+      "kind": "control",
+      "name": "Liderança",
+      "status": "finalizado",
+      "d": [
+        330,
+        120
+      ],
+      "m": [
+        300,
+        90
+      ],
+      "service": "Coordenação de equipes, eventos e parcerias.",
+      "inputs": "Presidente da ATEQA (2022), diretor de eventos da ATCTC (2022–2023), assessor de eventos do CONEEQ (2021), trainee da CONAQ Empresa Júnior (2022).",
+      "outputs": "Planejamento de eventos, negociação de parcerias e acompanhamento do caixa da associação.",
+      "instruments": "Gestão financeira, coordenação de equipes, negociação de parcerias, logística de eventos",
+      "notes": "A mesma lógica que uso com agentes: dividir papéis, definir quem aprova e acompanhar o resultado."
+    },
+    {
+      "tag": "F-001",
+      "kind": "feed",
+      "name": "Problemas reais",
+      "d": [
+        110,
+        430
+      ],
+      "m": [
+        70,
+        330
+      ],
+      "service": "Definição do problema antes da escolha de uma ferramenta.",
+      "inputs": "Um processo com etapas repetidas, informação dispersa ou dificuldade de revisão.",
+      "outputs": "Problemas com dono, escopo e critério de pronto, que entram na coluna de contexto.",
+      "instruments": "Conversa, anotação e uma pergunta: isso dá para automatizar sem perder o controle?",
+      "notes": "O objetivo é definir uma entrega pequena que possa ser testada."
+    },
+    {
+      "tag": "T-201",
+      "kind": "column",
+      "name": "Contexto em Obsidian",
+      "status": "diario",
+      "d": [
+        330,
+        430
+      ],
+      "m": [
+        200,
+        330
+      ],
+      "service": "Base de contexto que organiza anotações e decisões entre sessões.",
+      "inputs": "Notas autorizadas e registros de decisões, com fonte e estado.",
+      "outputs": "Notas com fonte, data e estado, separadas por projeto para reduzir a mistura entre planos e decisões.",
+      "instruments": "Obsidian e Markdown",
+      "notes": "As notas orientam a recuperação de contexto; o acesso é limitado às fontes autorizadas para cada projeto."
+    },
+    {
+      "tag": "R-301",
+      "kind": "reactor",
+      "name": "OpenBot · orquestração",
+      "status": "diario",
+      "d": [
+        590,
+        430
+      ],
+      "m": [
+        200,
+        672
+      ],
+      "service": "Uma operação multiagente com papéis de coordenação, execução e revisão.",
+      "inputs": "Pedidos sob demanda, estado de projeto e critérios de aceite.",
+      "outputs": "Repasses com escopo e estado: recebido, executado ou verificado.",
+      "instruments": "OpenBot, T3 Code, Git e Obsidian",
+      "notes": "Fluxo usado na operação diária. A comunicação direta entre instâncias continua fora da versão em uso.",
+      "problem": "Coordenar execução e revisão entre agentes sem tratar um repasse como se fosse uma entrega."
+    },
+    {
+      "tag": "E-401",
+      "kind": "exchanger",
+      "name": "Revisão cruzada",
+      "status": "diario",
+      "d": [
+        820,
+        430
+      ],
+      "m": [
+        200,
+        900
+      ],
+      "service": "Trocador de calor entre modelos: um constrói, outro critica.",
+      "inputs": "Um agente implementa em uma branch de trabalho, roda testes e registra o que não foi validado.",
+      "outputs": "Outro agente revisa a mudança; correções passam pela mesma checagem antes da integração.",
+      "instruments": "T3 Code, Git e testes automatizados",
+      "notes": "A revisão é mais útil quando reproduz os critérios de aceite e explicita o que ficou sem evidência."
+    },
+    {
+      "tag": "XV-450",
+      "kind": "valve",
+      "name": "Intertravamento humano",
+      "status": "diario",
+      "d": [
+        1010,
+        430
+      ],
+      "m": [
+        200,
+        1086
+      ],
+      "service": "Válvula que só abre com aprovação explícita: da ação em si ou da regra escrita que a libera.",
+      "inputs": "Qualquer ação irreversível ou externa: enviar, publicar, agendar, fazer merge, deploy ou gastar.",
+      "outputs": "Ação liberada por aprovação específica ou por uma regra previamente aprovada. Fora desse escopo, a decisão volta para mim.",
+      "instruments": "Critérios de aprovação e permissões das ferramentas.",
+      "notes": "A revisão técnica não substitui quem toma a decisão de publicar, enviar ou gastar."
+    },
+    {
+      "tag": "TK-501",
+      "kind": "tank",
+      "name": "Arquitetura RAG",
+      "d": [
+        1300,
+        140
+      ],
+      "m": [
+        110,
+        1270
+      ],
+      "service": "Recuperação de contexto técnico por trechos, com referência à fonte.",
+      "problem": "Ao trocar de agente ou sessão, a equipe precisava reexplicar por que uma decisão do projeto foi tomada.",
+      "inputs": "Pergunta do agente e documentos autorizados do repositório.",
+      "outputs": "Trechos relevantes, fonte e estado da decisão; sinalização de que a resposta não foi encontrada quando falta evidência.",
+      "extra": [
+        [
+          "Implementação",
+          "Busca lexical por SQLite FTS5, chamada pelo T3 Code por meio de uma ferramenta MCP."
+        ],
+        [
+          "Avaliação",
+          "No piloto isolado do Shape, os 20 casos de busca definidos passaram após um ajuste lexical. É um conjunto interno, não um benchmark geral."
+        ]
+      ],
+      "instruments": "SQLite FTS5, MCP, Markdown e T3 Code",
+      "notes": "Piloto ativo no Shape. A busca se limita à documentação autorizada do repositório.",
+      "status": "diario"
+    },
+    {
+      "tag": "TK-505",
+      "kind": "tank",
+      "name": "Shape",
+      "status": "desenvolvimento",
+      "d": [
+        1300,
+        710
+      ],
+      "m": [
+        110,
+        1750
+      ],
+      "service": "Desenvolvo o Shape, um app para registrar treinos e refeições e acompanhar a evolução.",
+      "problem": "Registrar treino e alimentação no meio da rotina sem preencher uma planilha na mão.",
+      "inputs": "Treinos e refeições registrados diretamente na interface do aplicativo.",
+      "outputs": "Histórico de treino e alimentação. O MVP roda como PWA sobre uma base própria em SQLite.",
+      "extra": [
+        [
+          "Contribuição",
+          "Desenvolvo a interface e o fluxo de registro do MVP em um projeto colaborativo."
+        ],
+        [
+          "Contexto técnico",
+          "Busca por MCP no T3 para recuperar decisões do repositório."
+        ]
+      ],
+      "instruments": "JavaScript, PWA e SQLite",
+      "notes": "Em evolução. O repositório público documenta o projeto colaborativo.",
+      "repo": "https://github.com/brenobmoreira/academy-monitoring-bot"
+    },
+    {
+      "tag": "TK-502",
+      "kind": "tank",
+      "name": "T3 Code",
+      "status": "diario",
+      "d": [
+        1480,
+        300
+      ],
+      "m": [
+        290,
+        1270
+      ],
+      "service": "Ambiente de desenvolvimento multiagente para implementar e revisar mudanças.",
+      "inputs": "Escopo, decisões técnicas e critérios de aceite.",
+      "outputs": "Mudanças revisáveis, evidências dos testes e registro dos cenários que ainda não foram verificados.",
+      "instruments": "T3 Code, Git, testes automatizados e MCP",
+      "notes": "Uso o T3 para desenvolvimento, em separado da operação rotineira no OpenBot.",
+      "problem": "Trocar de modelo ou sessão sem perder o que já foi decidido nem misturar implementação com revisão."
+    },
+    {
+      "tag": "TK-503",
+      "kind": "tank",
+      "name": "Mascot Launch Film",
+      "status": "finalizado",
+      "d": [
+        1300,
+        400
+      ],
+      "m": [
+        110,
+        1510
+      ],
+      "service": "Skill pública para vídeos curtos de lançamento guiados por um mascote.",
+      "inputs": "Mascote e roteiro de apresentação.",
+      "outputs": "Estrutura programática para um filme de produto com cerca de dez segundos.",
+      "instruments": "HyperFrames, GSAP e HTML",
+      "notes": "Código disponível publicamente no GitHub.",
+      "problem": "Reaproveitar o mesmo processo criativo sem refazer manualmente a animação de cada vídeo.",
+      "repo": "https://github.com/luanalourenco0/mascot-launch-film"
+    },
+    {
+      "tag": "TK-504",
+      "kind": "tank",
+      "name": "Validação técnica",
+      "status": "diario",
+      "d": [
+        1480,
+        560
+      ],
+      "m": [
+        290,
+        1510
+      ],
+      "service": "Prática transversal: testar o resultado e documentar o que não se sabe.",
+      "inputs": "Mudança proposta, critérios de aceite e referências.",
+      "outputs": "Evidências verificáveis e limites do que os testes cobrem.",
+      "instruments": "Git, revisão por pares e testes automatizados",
+      "notes": "O uso de agentes muda a execução, mas não elimina a necessidade de evidência."
+    },
+    {
+      "tag": "N-900",
+      "kind": "outlet",
+      "name": "Fale comigo",
+      "d": [
+        1010,
+        640
+      ],
+      "m": [
+        200,
+        1940
+      ],
+      "service": "Contato profissional.",
+      "inputs": "Uma vaga, um problema de negócio ou uma ideia para automatizar.",
+      "outputs": "Uma conversa. Respondo por e-mail ou LinkedIn.",
+      "instruments": "contact",
+      "notes": "Busco estágio em IA aplicada e automação de processos."
+    }
   ],
-
-  gauges: [
-    { letters: "AI", value: "17", label: "agentes com papel definido" },
-    { letters: "FI", value: "2×", label: "atualizações do painel por dia" },
-    { letters: "HS", value: "1", label: "humano com a palavra final" },
+  "pipes": [
+    {
+      "from": "TK-101",
+      "to": "T-201",
+      "type": "utility",
+      "d": {
+        "route": "vhv",
+        "mid": 250
+      },
+      "m": {
+        "route": "vhv",
+        "mid": 190
+      }
+    },
+    {
+      "from": "CR-102",
+      "to": "T-201",
+      "type": "utility",
+      "d": {
+        "route": "v"
+      },
+      "m": {
+        "route": "vhv",
+        "mid": 190
+      }
+    },
+    {
+      "from": "CR-102",
+      "to": "R-301",
+      "type": "signal",
+      "d": {
+        "route": "hv"
+      },
+      "m": {
+        "pts": [
+          [
+            300,
+            90
+          ],
+          [
+            370,
+            90
+          ],
+          [
+            370,
+            632
+          ],
+          [
+            262,
+            632
+          ]
+        ]
+      }
+    },
+    {
+      "from": "F-001",
+      "to": "T-201",
+      "type": "process",
+      "d": {
+        "route": "h"
+      },
+      "m": {
+        "route": "h"
+      }
+    },
+    {
+      "from": "T-201",
+      "to": "R-301",
+      "type": "process",
+      "d": {
+        "route": "h"
+      },
+      "m": {
+        "route": "v"
+      }
+    },
+    {
+      "from": "R-301",
+      "to": "E-401",
+      "type": "process",
+      "d": {
+        "route": "h"
+      },
+      "m": {
+        "route": "v"
+      }
+    },
+    {
+      "from": "E-401",
+      "to": "R-301",
+      "type": "recycle",
+      "label": "reciclo de correções",
+      "d": {
+        "pts": [
+          [
+            820,
+            430
+          ],
+          [
+            820,
+            300
+          ],
+          [
+            630,
+            300
+          ],
+          [
+            630,
+            430
+          ]
+        ]
+      },
+      "m": {
+        "pts": [
+          [
+            200,
+            900
+          ],
+          [
+            40,
+            900
+          ],
+          [
+            40,
+            672
+          ],
+          [
+            138,
+            672
+          ]
+        ]
+      }
+    },
+    {
+      "from": "E-401",
+      "to": "XV-450",
+      "type": "process",
+      "d": {
+        "route": "h"
+      },
+      "m": {
+        "route": "v"
+      }
+    },
+    {
+      "from": "XV-450",
+      "to": "N-900",
+      "type": "process",
+      "d": {
+        "route": "v"
+      },
+      "m": {
+        "route": "v"
+      }
+    },
+    {
+      "from": "XV-450",
+      "to": "TK-501",
+      "type": "process",
+      "d": {
+        "route": "hvh",
+        "mid": 1160
+      },
+      "m": {
+        "trunk": 20,
+        "split": 1190
+      }
+    },
+    {
+      "from": "XV-450",
+      "to": "TK-502",
+      "type": "process",
+      "d": {
+        "route": "hvh",
+        "mid": 1160
+      },
+      "m": {
+        "trunk": 380,
+        "split": 1190
+      }
+    },
+    {
+      "from": "XV-450",
+      "to": "TK-503",
+      "type": "process",
+      "d": {
+        "route": "hvh",
+        "mid": 1160
+      },
+      "m": {
+        "trunk": 20,
+        "split": 1190
+      }
+    },
+    {
+      "from": "XV-450",
+      "to": "TK-504",
+      "type": "process",
+      "d": {
+        "route": "hvh",
+        "mid": 1160
+      },
+      "m": {
+        "trunk": 380,
+        "split": 1190
+      }
+    },
+    {
+      "from": "XV-450",
+      "to": "TK-505",
+      "type": "process",
+      "d": {
+        "route": "hvh",
+        "mid": 1160
+      },
+      "m": {
+        "trunk": 20,
+        "split": 1190
+      }
+    }
   ],
+  "gauges": [
+    {
+      "letters": "OP",
+      "value": "01",
+      "label": "coordenação por pedido"
+    },
+    {
+      "letters": "QA",
+      "value": "02",
+      "label": "execução e revisão separadas"
+    },
+    {
+      "letters": "OK",
+      "value": "01",
+      "label": "humano com a palavra final"
+    }
+  ]
 };
